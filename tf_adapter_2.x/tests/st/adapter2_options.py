@@ -156,6 +156,20 @@ class Adapter2Options(unittest.TestCase):
             err = "'Auto' not in optional list ['true', 'false', 'auto']"
             self.assertEqual(err, str(e))
 
+    def test_11_set_option_oo_level(self):
+        config = NpuConfig()
+        self.assertEqual(config.oo_level.value, "O3")
+        config.oo_level = "O1"
+        self.assertEqual(config.as_dict()["oo_level"], "O1")
+        with self.assertRaises(ValueError):
+            config.oo_level = "O2"
+
+    def test_12_set_option_optimization_switch(self):
+        config = NpuConfig()
+        self.assertNotIn("optimization_switch", config.as_dict())
+        config.optimization_switch = "pass1:on;pass2:off"
+        self.assertEqual(config.as_dict()["optimization_switch"], "pass1:on;pass2:off")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -21,7 +21,9 @@ from tensorflow.python.ops import variable_scope
 from tensorflow.python.ops import init_ops
 
 __op_debug_level = str(tf_adapter.OP_DEBUG_LEVEL)
-__option_exec_enable_scope_fusion_passes = str(tf_adapter.OPTION_EXEC_ENABLE_SCOPE_FUSION_PASSES)
+__option_exec_enable_scope_fusion_passes = str(
+    tf_adapter.OPTION_EXEC_ENABLE_SCOPE_FUSION_PASSES
+)
 __option_exec_profiling_mode = str(tf_adapter.OPTION_EXEC_PROFILING_MODE)
 __option_exec_profiling_options = str(tf_adapter.OPTION_EXEC_PROFILING_OPTIONS)
 __option_graph_run_mode = str(tf_adapter.OPTION_GRAPH_RUN_MODE)
@@ -52,31 +54,34 @@ def check_graph_run_mode(graph_run_mode):
         raise ValueError('"graph_run_mode" value must be 0 or 1')
 
 
-def npu_resource_init(graph_run_mode=1,
-                      op_debug_level=0,
-                      enable_profiling=False,
-                      profiling_options=None,
-                      precision_mode=None,
-                      enable_scope_fusion_passes=None,
-                      enable_exception_dump=2,
-                      aoe_mode=None,
-                      work_path=None,
-                      op_compiler_cache_mode=None,
-                      op_compiler_cache_dir=None,
-                      debug_dir=None,
-                      hcom_multi_mode=False,
-                      distribute_config=None,
-                      aoe_config_file=None,
-                      precision_mode_v2=None,
-                      export_compile_stat=1,
-                      aicore_num=None,
-                      oo_constant_folding=True,
-                      input_batch_cpy=False,
-                      oo_level="O3",
-                      optimization_switch=None):
+def npu_resource_init(
+    graph_run_mode=1,
+    op_debug_level=0,
+    enable_profiling=False,
+    profiling_options=None,
+    precision_mode=None,
+    enable_scope_fusion_passes=None,
+    enable_exception_dump=2,
+    aoe_mode=None,
+    work_path=None,
+    op_compiler_cache_mode=None,
+    op_compiler_cache_dir=None,
+    debug_dir=None,
+    hcom_multi_mode=False,
+    distribute_config=None,
+    aoe_config_file=None,
+    precision_mode_v2=None,
+    export_compile_stat=1,
+    aicore_num=None,
+    oo_constant_folding=True,
+    input_batch_cpy=False,
+    oo_level="O3",
+    optimization_switch=None,
+):
     """Initialize NPU resource"""
     util.check_nonnegative_integer(graph_run_mode, "graph_run_mode")
     check_graph_run_mode(graph_run_mode)
+    oo_level = util.check_oo_level(oo_level)
     util.check_nonnegative_integer(enable_exception_dump, "enable_exception_dump")
     util.check_nonnegative_integer(op_debug_level, "op_debug_level")
     util.check_bool_type(enable_profiling, "enable_profiling")
@@ -89,7 +94,7 @@ def npu_resource_init(graph_run_mode=1,
 
     if enable_profiling:
         if profiling_options is None:
-            raise ValueError('profiling_options must be set when use profiling')
+            raise ValueError("profiling_options must be set when use profiling")
         init[__option_exec_profiling_options] = str(profiling_options)
 
     if precision_mode is not None:
@@ -125,14 +130,16 @@ def npu_resource_init(graph_run_mode=1,
         init["ge.aicoreNum"] = str(aicore_num)
     if oo_constant_folding is not None:
         util.check_bool_type(oo_constant_folding, "oo_constant_folding")
-        init["ge.oo.constantFolding"] = "true" if oo_constant_folding is True else "false"
+        init["ge.oo.constantFolding"] = (
+            "true" if oo_constant_folding is True else "false"
+        )
     if input_batch_cpy is not None:
         util.check_bool_type(input_batch_cpy, "input_batch_cpy")
         init["ge.inputBatchCpy"] = "true" if input_batch_cpy is True else "false"
     if oo_level is not None:
         init["ge.oo.level"] = str(oo_level)
     if optimization_switch is not None:
-        init["ge.optimization_switch"] = str(optimization_switch)
+        init["ge.optimizationSwitch"] = str(optimization_switch)
 
     init_options = tf_adapter.map_string_string(init)
     tf_adapter.PluginInit(init_options)
@@ -153,10 +160,10 @@ def init_rdma_pool(mem_size):
     mem_size: ramd pool memory size to be allocated. type:int
     """
     if not isinstance(mem_size, int):
-        raise ValueError('{} should be int'.format(mem_size))
+        raise ValueError("{} should be int".format(mem_size))
     res = tf_adapter.InitRdmaPool(mem_size)
     if res != 0:
-        raise RuntimeError('rdma init failed')
+        raise RuntimeError("rdma init failed")
 
 
 def rdma_remote_register(remote_var_list):
@@ -164,7 +171,7 @@ def rdma_remote_register(remote_var_list):
     remote_var_list: embedding and opt var list.
     """
     if not isinstance(remote_var_list, (tuple, list)):
-        raise ValueError('{} should be tuple or list'.format(remote_var_list))
+        raise ValueError("{} should be tuple or list".format(remote_var_list))
     var_addr_list = []
     local_rank_size = get_local_rank_size()
     rank_id = get_rank_id()
@@ -176,7 +183,7 @@ def rdma_remote_register(remote_var_list):
                 var_addr_list.append((line[1], line[2]))
     res = tf_adapter.RegistRdmaRemoteAddr(var_addr_list)
     if res != 0:
-        raise RuntimeError('rdma remote register failed')
+        raise RuntimeError("rdma remote register failed")
 
 
 def rdma_remote_init(remote_var_list, mem_size):
@@ -185,9 +192,9 @@ def rdma_remote_init(remote_var_list, mem_size):
     mem_size: ramd pool memory size to be allocated. type:int
     """
     if not isinstance(remote_var_list, (tuple, list)):
-        raise ValueError('{} should be tuple or list'.format(remote_var_list))
+        raise ValueError("{} should be tuple or list".format(remote_var_list))
     if not isinstance(mem_size, int):
-        raise ValueError('{} should be int'.format(mem_size))
+        raise ValueError("{} should be int".format(mem_size))
     var_addr_list = []
     local_rank_size = get_local_rank_size()
     rank_id = get_rank_id()
@@ -197,7 +204,7 @@ def rdma_remote_init(remote_var_list, mem_size):
         var_addr_list.append((server_var[1], server_var[2]))
     res = tf_adapter.RdmaInitAndRegister(var_addr_list, mem_size)
     if res != 0:
-        raise RuntimeError('rdma init and register failed')
+        raise RuntimeError("rdma init and register failed")
 
 
 def get_var_addr_and_size(var_name):
@@ -205,10 +212,10 @@ def get_var_addr_and_size(var_name):
     var_name: variable name.
     """
     if not isinstance(var_name, str):
-        raise ValueError('{} should be str'.format(var_name))
+        raise ValueError("{} should be str".format(var_name))
     res = tf_adapter.GetVarAddrAndSize(var_name)
     if res[0] != 0:
-        raise RuntimeError('{} get var addr and size failed'.format(var_name))
+        raise RuntimeError("{} get var addr and size failed".format(var_name))
     return res[1], res[2]
 
 
@@ -220,15 +227,19 @@ def malloc_shared_memory(var_name, shape, data_type):
     """
     res = tf_adapter.MallocSharedMem(var_name, tf_adapter.int64_vec(shape), data_type)
     if res[0] != 0:
-        raise RuntimeError('{} malloc shared memory failed'.format(var_name))
+        raise RuntimeError("{} malloc shared memory failed".format(var_name))
     return res[1], res[2]
 
 
 def get_rdma_cache(data_type, shape, name="rdma_w"):
     """Get rdma cache"""
     with npu_scope.npu_mem_type_scope():
-        return variable_scope.get_variable(name=name, shape=shape, dtype=data_type,
-                                           initializer=init_ops.zeros_initializer())
+        return variable_scope.get_variable(
+            name=name,
+            shape=shape,
+            dtype=data_type,
+            initializer=init_ops.zeros_initializer(),
+        )
 
 
 def set_device_sat_mode(mode):
@@ -248,5 +259,5 @@ def set_schedule_aicore_task_early(value):
 def get_schedule_aicore_task_early():
     res = tf_adapter.GetSysParamOpt(tf_adapter.ACL_OPT_ENABLE_KERNEL_EARLY_START)
     if res[0] != 0:
-        raise RuntimeError('get schedule aicore task early failed')
+        raise RuntimeError("get schedule aicore task early failed")
     return bool(res[1])

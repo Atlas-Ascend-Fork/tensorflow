@@ -157,6 +157,7 @@ void GePlugin::Init(std::map<std::string, std::string> &init_options, const bool
     ADP_LOG(INFO) << "[GePlugin] GE has already been initialized";
     return;
   }
+  NpuAttrs::SetForbiddenClosePassOn(init_options);
   ADP_LOG(INFO) << "Init options: ";
   NpuAttrs::LogOptions(init_options);
   init_options_ = init_options;

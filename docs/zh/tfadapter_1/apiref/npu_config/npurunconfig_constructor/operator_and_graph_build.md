@@ -140,3 +140,45 @@ config = NPURunConfig(op_compiler_cache_dir="/home/test/kernel_cache")
 解决方法：
 
 开发者可以启用常量折叠功能（oo_constant_folding配置为True），然后通过TensorFlow图优化器Grappler的“_grappler_do_not_remove”属性精准关闭某些算子的常量折叠功能。
+
+## oo_level
+
+图编译多级优化选项，用于控制子图优化、整图优化和静态Shape模型下沉等编译优化行为。
+
+- O1：关闭所有图融合和UB融合Pass，仅执行促成静态Shape模型下沉的相关优化，例如InferShape、常量折叠、死边消除等。
+- O3（默认值）：开启所有优化。
+
+**说明：**
+
+- 该参数为调试功能扩展参数，暂不支持应用于生产环境，后续版本会作为正式功能更新发布。
+- 取值为O1时，CANN软件安装目录下lib64/plugin/opskernel/fusion_pass/config/fusion_config.json文件中“ExceptionalPassOfO1Level”字段下的图融合Pass，由于关闭后会导致功能问题，仍会默认开启。
+- 当前仅支持O1和O3，配置其他取值时，构造NPURunConfig会抛出ValueError。
+
+配置示例：
+
+```python
+config = NPURunConfig(oo_level="O1")
+```
+
+## optimization_switch
+
+算子编译时融合规则（Pass）的控制开关。
+
+该参数与fusion_switch_file的区别是：fusion_switch_file仅能关闭图融合和UB融合的规则，并且需要单独配置JSON文件；optimization_switch适用于所有规则，可直接通过参数指定融合规则，不需要单独设置JSON文件。如果两个参数都配置，且配置了同一个融合规则，则以optimization_switch的配置为准。该参数优先级最高，可覆盖oo_level对融合规则开关的控制。
+
+配置格式："PassName1:on;PassName2:off"，可以拼接多个键值对，Pass名称和on/off取值均区分大小写，多组配置之间使用英文分号分隔。
+
+- on：开启对应的融合规则。
+- off：关闭对应的融合规则。
+
+默认值：None，表示不修改融合规则的默认开关状态。
+
+**说明：**
+
+- TensorFlow Adapter 会自动追加“forbidden_close_pass:on”，确保不可关闭的Pass保持开启，用户无需手动配置。
+
+配置示例：
+
+```python
+config = NPURunConfig(optimization_switch="PassName1:on;PassName2:off")
+```

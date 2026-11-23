@@ -284,10 +284,15 @@ TEST_F(GePluginTest, PluginInitTest_oo_level) {
 }
 
 TEST_F(GePluginTest, PluginInitTest_optimization_switch) {
+  // Previous test cases may have already initialized GE, in which case PluginInit would
+  // return early and leave the options from the previous test case in place.
+  PluginFinalize();
   std::map<std::string, std::string> init_options;
   init_options["ge.optimizationSwitch"] = "pass1:on";
   PluginInit(init_options);
-  ASSERT_FALSE(GePlugin::GetInstance()->GetInitOptions().empty());
+  const auto options = GePlugin::GetInstance()->GetInitOptions();
+  ASSERT_FALSE(options.empty());
+  EXPECT_EQ(options.at("ge.optimizationSwitch"), "pass1:on;forbidden_close_pass:on");
   NpuClose();
 }
 }  // namespace

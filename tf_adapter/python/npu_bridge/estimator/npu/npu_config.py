@@ -31,96 +31,97 @@ from npu_bridge.estimator.npu import util
 class NPURunConfig(run_config_lib.RunConfig):
     """RunConfig with NPU support."""
 
-    def __init__(self,
-                 iterations_per_loop=1,
-                 profiling_config=None,
-                 model_dir=None,
-                 tf_random_seed=None,
-                 save_summary_steps=0,
-                 save_checkpoints_steps=None,
-                 save_checkpoints_secs=None,
-                 session_config=None,
-                 keep_checkpoint_max=5,
-                 keep_checkpoint_every_n_hours=10000,
-                 log_step_count_steps=100,
-                 distribute=None,
-                 enable_data_pre_proc=True,
-                 precision_mode=None,
-                 enable_reduce_precision=False,
-                 variable_format_optimize=None,
-                 mix_compile_mode=False,
-                 hcom_parallel=True,
-                 graph_memory_max_size=None,
-                 variable_memory_max_size=None,
-                 dump_config=None,
-                 stream_max_parallel_num=None,
-                 is_tailing_optimization=False,
-                 horovod_mode=False,
-                 graph_run_mode=1,
-                 op_debug_level=None,
-                 enable_scope_fusion_passes=None,
-                 enable_exception_dump=2,
-                 op_select_implmode=None,
-                 optypelist_for_implmode=None,
-                 dynamic_input_config=None,
-                 aoe_mode=None,
-                 work_path=None,
-                 buffer_optimize="l2_optimize",
-                 enable_small_channel=0,
-                 fusion_switch_file=None,
-                 enable_compress_weight=False,
-                 compress_weight_conf=None,
-                 op_compiler_cache_mode=None,
-                 op_compiler_cache_dir=None,
-                 debug_dir=None,
-                 hcom_multi_mode=False,
-                 dynamic_input=None,
-                 dynamic_graph_execute_mode="dynamic_execute",
-                 dynamic_inputs_shape_range=None,
-                 train_distribute=None,
-                 eval_distribute=None,
-                 local_rank_id=None,
-                 local_device_list=None,
-                 session_device_id=None,
-                 distribute_config=None,
-                 modify_mixlist=None,
-                 op_precision_mode=None,
-                 device_type="default_device_type",
-                 soc_config=None,
-                 hccl_timeout=None,
-                 op_wait_timeout=None,
-                 op_execute_timeout=None,
-                 HCCL_algorithm=None,
-                 customize_dtypes=None,
-                 op_debug_config=None,
-                 memory_config=None,
-                 experimental_config=None,
-                 topo_sorting_mode=None,
-                 aoe_config_file=None,
-                 insert_op_file=None,
-                 stream_sync_timeout=-1,
-                 event_sync_timeout=-1,
-                 external_weight=False,
-                 deterministic=0,
-                 frozen_variable=False,
-                 variable_placement="Device",
-                 jit_compile="auto",
-                 precision_mode_v2=None,
-                 ac_parallel_enable=None,
-                 quant_dumpable=None,
-                 input_fusion_size=131072,
-                 compile_dynamic_mode=None,
-                 graph_max_parallel_model_num=1,
-                 export_compile_stat=1,
-                 aicore_num=None,
-                 oo_constant_folding=True,
-                 input_batch_cpy=False,
-                 shape_generalization_mode="STRICT",
-                 all_tensor_not_empty=False,
-                 auto_multistream_parallel_mode=None,
-                 oo_level="O3",
-                 optimization_switch=None
-                 ):
+    def __init__(
+        self,
+        iterations_per_loop=1,
+        profiling_config=None,
+        model_dir=None,
+        tf_random_seed=None,
+        save_summary_steps=0,
+        save_checkpoints_steps=None,
+        save_checkpoints_secs=None,
+        session_config=None,
+        keep_checkpoint_max=5,
+        keep_checkpoint_every_n_hours=10000,
+        log_step_count_steps=100,
+        distribute=None,
+        enable_data_pre_proc=True,
+        precision_mode=None,
+        enable_reduce_precision=False,
+        variable_format_optimize=None,
+        mix_compile_mode=False,
+        hcom_parallel=True,
+        graph_memory_max_size=None,
+        variable_memory_max_size=None,
+        dump_config=None,
+        stream_max_parallel_num=None,
+        is_tailing_optimization=False,
+        horovod_mode=False,
+        graph_run_mode=1,
+        op_debug_level=None,
+        enable_scope_fusion_passes=None,
+        enable_exception_dump=2,
+        op_select_implmode=None,
+        optypelist_for_implmode=None,
+        dynamic_input_config=None,
+        aoe_mode=None,
+        work_path=None,
+        buffer_optimize="l2_optimize",
+        enable_small_channel=0,
+        fusion_switch_file=None,
+        enable_compress_weight=False,
+        compress_weight_conf=None,
+        op_compiler_cache_mode=None,
+        op_compiler_cache_dir=None,
+        debug_dir=None,
+        hcom_multi_mode=False,
+        dynamic_input=None,
+        dynamic_graph_execute_mode="dynamic_execute",
+        dynamic_inputs_shape_range=None,
+        train_distribute=None,
+        eval_distribute=None,
+        local_rank_id=None,
+        local_device_list=None,
+        session_device_id=None,
+        distribute_config=None,
+        modify_mixlist=None,
+        op_precision_mode=None,
+        device_type="default_device_type",
+        soc_config=None,
+        hccl_timeout=None,
+        op_wait_timeout=None,
+        op_execute_timeout=None,
+        HCCL_algorithm=None,
+        customize_dtypes=None,
+        op_debug_config=None,
+        memory_config=None,
+        experimental_config=None,
+        topo_sorting_mode=None,
+        aoe_config_file=None,
+        insert_op_file=None,
+        stream_sync_timeout=-1,
+        event_sync_timeout=-1,
+        external_weight=False,
+        deterministic=0,
+        frozen_variable=False,
+        variable_placement="Device",
+        jit_compile="auto",
+        precision_mode_v2=None,
+        ac_parallel_enable=None,
+        quant_dumpable=None,
+        input_fusion_size=131072,
+        compile_dynamic_mode=None,
+        graph_max_parallel_model_num=1,
+        export_compile_stat=1,
+        aicore_num=None,
+        oo_constant_folding=True,
+        input_batch_cpy=False,
+        shape_generalization_mode="STRICT",
+        all_tensor_not_empty=False,
+        auto_multistream_parallel_mode=None,
+        oo_level="O3",
+        optimization_switch=None,
+    ):
         """
         Constructs a NPUConfig.
 
@@ -203,33 +204,46 @@ class NPURunConfig(run_config_lib.RunConfig):
             - LoadBalance:n: load balance with n streams (1 <= n <= 64).
             - MainStream:n: main stream mode, serial ops on main stream, parallel ops
               on other streams (1 <= n <= 64).
-        oo_level: The switch of optimization level.
-        optimization_switch: The switch of optimization switch.
+        oo_level: Graph compilation optimization level. The value can be "O1" or "O3".
+            O1 disables all graph fusion and UB fusion passes and retains only the
+            optimizations required for static shape model sinking. O3 (default) enables
+            all optimizations.
+        optimization_switch: Pass switch for graph compilation. The value is a string
+            in the format "PassName1:on;PassName2:off". Separate multiple configurations
+            with semicolons. Default is None, which means the default switch state of
+            fusion rules is not changed.
         """
 
         # Check iterations_per_loop.
         util.check_positive_integer(iterations_per_loop, "iterations_per_loop")
+        oo_level = util.check_oo_level(oo_level)
         if not isinstance(mix_compile_mode, bool):
             raise TypeError('"mix_compile_mode" type must be bool')
         if mix_compile_mode is True and iterations_per_loop != 1:
             raise ValueError(
-                '"iterations_per_loop" must be 1 with "mix_compile_mode" is True')
+                '"iterations_per_loop" must be 1 with "mix_compile_mode" is True'
+            )
         if not isinstance(jit_compile, str):
-            raise TypeError('Expected str, got ' + type(jit_compile).__name__)
-        tf_config = json.loads(os.environ.get(run_config_lib._TF_CONFIG_ENV, '{}'))
-        tmp_cluster_spec = server_lib.ClusterSpec(tf_config.get(run_config_lib._CLUSTER_KEY, {}))
-        if ((tmp_cluster_spec and not isinstance(distribute, ParameterServerStrategy)) or
-                (not tmp_cluster_spec and isinstance(distribute, ParameterServerStrategy))):
+            raise TypeError("Expected str, got " + type(jit_compile).__name__)
+        tf_config = json.loads(os.environ.get(run_config_lib._TF_CONFIG_ENV, "{}"))
+        tmp_cluster_spec = server_lib.ClusterSpec(
+            tf_config.get(run_config_lib._CLUSTER_KEY, {})
+        )
+        if (
+            tmp_cluster_spec and not isinstance(distribute, ParameterServerStrategy)
+        ) or (not tmp_cluster_spec and isinstance(distribute, ParameterServerStrategy)):
             raise ValueError('"cluster" and "distribute" must all be set in ps mode')
         if tmp_cluster_spec and mix_compile_mode is False:
             raise ValueError(
-                '"mix_compile_mode" can only be True with "cluster" is set')
+                '"mix_compile_mode" can only be True with "cluster" is set'
+            )
         self.iterations_per_loop = iterations_per_loop
         self.mix_compile_mode = mix_compile_mode
         self.enable_data_pre_proc = enable_data_pre_proc
         self.is_tailing_optimization = is_tailing_optimization
-        save_checkpoints_steps = self._get_save_checkpoints_steps(save_checkpoints_secs,
-                                                                  save_checkpoints_steps)
+        save_checkpoints_steps = self._get_save_checkpoints_steps(
+            save_checkpoints_secs, save_checkpoints_steps
+        )
         self._profiling_config = profiling_config
 
         # mix precision configuration
@@ -251,13 +265,17 @@ class NPURunConfig(run_config_lib.RunConfig):
         self.graph_run_mode = self._get_graph_run_mode(graph_run_mode)
         self.op_debug_level = op_debug_level
         self.enable_scope_fusion_passes = enable_scope_fusion_passes
-        experimental_distribute = self._get_experimental_distribute(tmp_cluster_spec, distribute)
+        experimental_distribute = self._get_experimental_distribute(
+            tmp_cluster_spec, distribute
+        )
         util.check_nonnegative_integer(enable_exception_dump, "enable_exception_dump")
         self.enable_exception_dump = enable_exception_dump
         self._op_select_implmode = op_select_implmode
         self._optypelist_for_implmode = optypelist_for_implmode
 
-        self._dynamic_input_config = self._get_dynamic_input_config(dynamic_input_config)
+        self._dynamic_input_config = self._get_dynamic_input_config(
+            dynamic_input_config
+        )
         self._aoe_mode = aoe_mode
         self._work_path = work_path
         self._buffer_optimize = buffer_optimize
@@ -322,23 +340,28 @@ class NPURunConfig(run_config_lib.RunConfig):
             log_step_count_steps=log_step_count_steps,
             experimental_distribute=experimental_distribute,
             train_distribute=train_distribute,
-            eval_distribute=eval_distribute)
+            eval_distribute=eval_distribute,
+        )
 
-    def _get_save_checkpoints_steps(self, save_checkpoints_secs, save_checkpoints_steps):
+    def _get_save_checkpoints_steps(
+        self, save_checkpoints_secs, save_checkpoints_steps
+    ):
         if save_checkpoints_secs is None and save_checkpoints_steps is None:
             return 100
         return save_checkpoints_steps
 
     def _get_dump_config(self, dump_config):
         if dump_config is not None and not isinstance(dump_config, DumpConfig):
-            raise ValueError(
-                '`dump_config` must be provided with type `DumpConfig`')
+            raise ValueError("`dump_config` must be provided with type `DumpConfig`")
         return dump_config
 
     def _get_experimental_config(self, experimental_config):
-        if experimental_config is not None and not isinstance(experimental_config, ExperimentalConfig):
+        if experimental_config is not None and not isinstance(
+            experimental_config, ExperimentalConfig
+        ):
             raise ValueError(
-                '`experimental_config` must be provided with type `ExperimentalConfig`')
+                "`experimental_config` must be provided with type `ExperimentalConfig`"
+            )
         return experimental_config
 
     def _get_horovod_mode(self, horovod_mode):
@@ -358,17 +381,19 @@ class NPURunConfig(run_config_lib.RunConfig):
         return experimental_distribute
 
     def _get_dynamic_input_config(self, dynamic_input_config):
-        if dynamic_input_config is not None and not isinstance(dynamic_input_config, DynamicInputConfig):
-            raise ValueError('dynamic_input_config must be provided with type DynamicInputConfig')
+        if dynamic_input_config is not None and not isinstance(
+            dynamic_input_config, DynamicInputConfig
+        ):
+            raise ValueError(
+                "dynamic_input_config must be provided with type DynamicInputConfig"
+            )
         return dynamic_input_config
 
 
-class ProfilingConfig():
+class ProfilingConfig:
     """Profiling config with NPU support."""
 
-    def __init__(self,
-                 enable_profiling=False,
-                 profiling_options=None):
+    def __init__(self, enable_profiling=False, profiling_options=None):
         """
         Constructs a ProfilingConfig.
         Args:
@@ -380,14 +405,16 @@ class ProfilingConfig():
         self._profiling_options = profiling_options
 
 
-class MemoryConfig():
+class MemoryConfig:
     """Memory config with NPU support."""
 
-    def __init__(self,
-                 atomic_clean_policy=0,
-                 static_memory_policy=0,
-                 memory_optimization_policy=None,
-                 variable_use_1g_huge_page=0):
+    def __init__(
+        self,
+        atomic_clean_policy=0,
+        static_memory_policy=0,
+        memory_optimization_policy=None,
+        variable_use_1g_huge_page=0,
+    ):
         """
         Constructs a MemoryConfig.
         Args:
@@ -403,19 +430,20 @@ class MemoryConfig():
         self._variable_use_1g_huge_page = variable_use_1g_huge_page
 
 
-
-class DumpConfig():
+class DumpConfig:
     """Dump Config with NPU support."""
 
-    def __init__(self,
-                 enable_dump=False,
-                 dump_path=None,
-                 dump_step=None,
-                 dump_mode="output",
-                 enable_dump_debug=False,
-                 dump_debug_mode="all",
-                 dump_data="tensor",
-                 dump_layer=None):
+    def __init__(
+        self,
+        enable_dump=False,
+        dump_path=None,
+        dump_step=None,
+        dump_mode="output",
+        enable_dump_debug=False,
+        dump_debug_mode="all",
+        dump_data="tensor",
+        dump_layer=None,
+    ):
         """
         Constructs a DumpConfig.
 
@@ -442,8 +470,7 @@ def _check_graph_mem_optimize_config(param, arg_name):
         raise ValueError(f"{arg_name} should be in ['auto', 'manual']")
 
 
-class GraphMemoryOptimizeConfig():
-
+class GraphMemoryOptimizeConfig:
     def __init__(self, recompute=None, graph_slice=None):
         """
         Args: recompute: "auto" or "manual"
@@ -454,20 +481,22 @@ class GraphMemoryOptimizeConfig():
         self._graph_slice = graph_slice
 
 
-class ExperimentalConfig():
+class ExperimentalConfig:
     """Experimental Config with NPU support."""
 
-    def __init__(self,
-                 logical_device_cluster_deploy_mode="LB",
-                 logical_device_id=None,
-                 model_deploy_mode=None,
-                 model_deploy_devicelist=None,
-                 graph_memory_optimize_config=None,
-                 enable_graph_parallel=None,
-                 graph_parallel_option_path=None,
-                 graph_compiler_cache_dir=None,
-                 resource_config_path=None,
-                 accelerate_train_mode=None):
+    def __init__(
+        self,
+        logical_device_cluster_deploy_mode="LB",
+        logical_device_id=None,
+        model_deploy_mode=None,
+        model_deploy_devicelist=None,
+        graph_memory_optimize_config=None,
+        enable_graph_parallel=None,
+        graph_parallel_option_path=None,
+        graph_compiler_cache_dir=None,
+        resource_config_path=None,
+        accelerate_train_mode=None,
+    ):
         """
         Constructs a ExperimentalConfig.
 
@@ -481,9 +510,12 @@ class ExperimentalConfig():
         self._logical_device_id = logical_device_id
         self._model_deploy_mode = model_deploy_mode
         self._model_deploy_devicelist = model_deploy_devicelist
-        if graph_memory_optimize_config is not None and not isinstance(graph_memory_optimize_config,
-                                                                       GraphMemoryOptimizeConfig):
-            raise ValueError("graph_memory_optimize_config type must be GraphMemoryOptimizeConfig")
+        if graph_memory_optimize_config is not None and not isinstance(
+            graph_memory_optimize_config, GraphMemoryOptimizeConfig
+        ):
+            raise ValueError(
+                "graph_memory_optimize_config type must be GraphMemoryOptimizeConfig"
+            )
         self._graph_memory_optimize_config = graph_memory_optimize_config
         self._enable_graph_parallel = enable_graph_parallel
         self._graph_parallel_option_path = graph_parallel_option_path
@@ -493,7 +525,8 @@ class ExperimentalConfig():
 
 
 class NpuExecutePlacement(Enum):
-    """npu execute place option. """
+    """npu execute place option."""
+
     ALL = "all"
     CUBE = "cube"
     VECTOR = "vector"
@@ -502,10 +535,12 @@ class NpuExecutePlacement(Enum):
     HOST = "host"
 
 
-class DynamicInputConfig():
+class DynamicInputConfig:
     """dynamic dims and input shape config with npu support"""
 
-    def __init__(self, input_shape, dynamic_dims, dynamic_node_type, compile_hybrid_mode):
+    def __init__(
+        self, input_shape, dynamic_dims, dynamic_node_type, compile_hybrid_mode
+    ):
         """
         Constructs a DynamicInputConfig.
 
@@ -537,21 +572,23 @@ def set_npu_default_config(func, args, kwargs):
 
     npu_optimizer = None
     for custom_optimizer in tf_config.graph_options.rewrite_options.custom_optimizers:
-        if custom_optimizer.name == 'NpuOptimizer':
+        if custom_optimizer.name == "NpuOptimizer":
             npu_optimizer = custom_optimizer
             break
     if not npu_optimizer:
         npu_optimizer = tf_config.graph_options.rewrite_options.custom_optimizers.add()
-        npu_optimizer.name = 'NpuOptimizer'
+        npu_optimizer.name = "NpuOptimizer"
         tf_config.graph_options.rewrite_options.memory_optimization = RewriterConfig.OFF
 
     tf_config.allow_soft_placement = True
     tf_config.log_device_placement = False
     tf_config.graph_options.rewrite_options.remapping = RewriterConfig.OFF
-    tf_config.graph_options.optimizer_options.global_jit_level = config_pb2.OptimizerOptions.OFF
+    tf_config.graph_options.optimizer_options.global_jit_level = (
+        config_pb2.OptimizerOptions.OFF
+    )
     kwargs["config"] = tf_config
     if len(args) > config_index:
-        args = args[:config_index] + args[config_index + 1:]
+        args = args[:config_index] + args[config_index + 1 :]
     return args, kwargs
 
 

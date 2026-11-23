@@ -181,7 +181,11 @@ bool CheckIsDistribute(std::map<std::string, std::string> &global_options) {
 }
 
 void SetForbiddenClosePassOn(std::map<std::string, std::string> &option) {
-  option["ge.optimizationSwitch"].append(";forbidden_close_pass:on");
+  std::string &optimization_switch = option["ge.optimizationSwitch"];
+  if (!optimization_switch.empty()) {
+    optimization_switch.append(";");
+  }
+  optimization_switch.append("forbidden_close_pass:on");
 }
 
 void ParserGeOptions(const std::map<std::string, std::string> &user_options,

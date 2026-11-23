@@ -144,3 +144,45 @@ If constant folding is disabled and an error occurs during network compilation a
 Solution:
 
 Enable constant folding by setting oo_constant_folding to True, and then use the _grappler_do_not_remove attribute via TensorFlow's Grappler to selectively disable constant folding for specific operators.
+
+## oo_level
+
+Graph compilation optimization level, which controls compilation optimizations such as subgraph optimization, whole-graph optimization, and static shape model sinking.
+
+- O1: Disables all graph fusion and UB fusion passes, and retains only the optimizations required for static shape model sinking, such as InferShape, constant folding, and dead edge elimination.
+- O3 (default): Enables all optimizations.
+
+NOTE:
+
+- This parameter is an extended debugging parameter and is not supported in production environments. It will be released as a formal feature in a later version.
+- When this parameter is set to O1, the graph fusion passes in the ExceptionalPassOfO1Level field of the fusion_config.json file in the lib64/plugin/opskernel/fusion_pass/config directory under the CANN installation directory are still enabled by default because disabling them would cause functional problems.
+- Only O1 and O3 are supported. If any other value is configured, GE reports an error during session initialization or graph compilation.
+
+Example:
+
+```python
+custom_op.parameter_map["oo_level"].s = tf.compat.as_bytes("O1")
+```
+
+## optimization_switch
+
+Pass switch for graph compilation.
+
+The difference between this parameter and fusion_switch_file is as follows: fusion_switch_file can only disable graph fusion and UB fusion rules and requires a separate JSON file. optimization_switch applies to all rules and allows you to specify fusion rules directly through the parameter without a separate JSON file. If both parameters are configured with the same fusion rule, the configuration of optimization_switch takes precedence. This parameter has the highest priority and can override the switch control of oo_level for fusion rules.
+
+Format: "PassName1:on;PassName2:off". You can concatenate multiple key-value pairs. Pass names and on/off values are case-sensitive. Separate multiple configurations with semicolons (;).
+
+- on: Enables the corresponding fusion rule.
+- off: Disables the corresponding fusion rule.
+
+Default: None, which means the default switch state of fusion rules is not changed.
+
+NOTE:
+
+- TensorFlow Adapter automatically appends "forbidden_close_pass:on" to keep the passes that cannot be disabled enabled. You do not need to configure it manually.
+
+Example:
+
+```python
+custom_op.parameter_map["optimization_switch"].s = tf.compat.as_bytes("PassName1:on;PassName2:off")
+```

@@ -159,6 +159,26 @@ def check_aoe_mode(aoe_mode):
         )
 
 
+def check_oo_level(oo_level):
+    """Check graph compilation optimization level.
+
+    Args:
+        oo_level: Graph compilation optimization level. The value can be "O1" or "O3".
+
+    Return:
+        Normalized optimization level.
+
+    Raise:
+        If oo_level is neither "O1" nor "O3".
+    """
+    if oo_level is None:
+        return None
+    oo_level = compat.as_text(oo_level)
+    if oo_level not in ("O1", "O3"):
+        raise ValueError('"oo_level" must be "O1" or "O3"')
+    return oo_level
+
+
 def register_func(var_name):
     """Resiger function to NPU"""
     ops.register_proto_function(

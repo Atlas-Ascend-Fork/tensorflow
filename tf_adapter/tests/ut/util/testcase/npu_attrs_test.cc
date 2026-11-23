@@ -800,5 +800,25 @@ TEST_F(NpuAttrTest, GetAllAttrOptions_optimization_switch) {
   const auto &all_options = NpuAttrs::GetAllAttrOptions(attrs);
   EXPECT_NE(all_options.find("ge.optimizationSwitch"), all_options.cend());
 }
+
+TEST_F(NpuAttrTest, SetForbiddenClosePassOn) {
+  std::map<std::string, std::string> options;
+  NpuAttrs::SetForbiddenClosePassOn(options);
+  EXPECT_EQ(options["ge.optimizationSwitch"], "forbidden_close_pass:on");
+
+  options["ge.optimizationSwitch"] = "pass1:on";
+  NpuAttrs::SetForbiddenClosePassOn(options);
+  EXPECT_EQ(options["ge.optimizationSwitch"], "pass1:on;forbidden_close_pass:on");
+
+  options["ge.optimizationSwitch"] = "pass1:on;pass2:off";
+  NpuAttrs::SetForbiddenClosePassOn(options);
+  EXPECT_EQ(options["ge.optimizationSwitch"], "pass1:on;pass2:off;forbidden_close_pass:on");
+}
+
+TEST_F(NpuAttrTest, GetSessOptionsWithoutGraphOptimizationOptions) {
+  const auto options = NpuAttrs::GetSessOptions(nullptr);
+  EXPECT_EQ(options.find("ge.oo.level"), options.end());
+  EXPECT_EQ(options.find("ge.optimizationSwitch"), options.end());
+}
 }  // namespace
 }  // namespace tensorflow

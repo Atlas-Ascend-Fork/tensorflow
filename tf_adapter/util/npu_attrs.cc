@@ -616,7 +616,10 @@ std::map<std::string, std::string> NpuAttrs::GetSessOptions(const OpKernelConstr
     (void)ctx->GetAttr("_all_tensor_not_empty", &all_tensor_not_empty);
     (void)ctx->GetAttr("_auto_multistream_parallel_mode", &auto_multistream_parallel_mode);
     (void)ctx->GetAttr("_oo_level", &oo_level);
-    (void)ctx->GetAttr("_optimization_switch", &optimization_switch);
+    if (ctx->GetAttr("_optimization_switch", &optimization_switch).ok()) {
+      sess_options["ge.optimizationSwitch"] = optimization_switch;
+      SetForbiddenClosePassOn(sess_options);
+    }
   }
 
   // session options
@@ -693,11 +696,10 @@ std::map<std::string, std::string> NpuAttrs::GetSessOptions(const OpKernelConstr
   sess_options["ge.autoMultistreamParallelMode"] = auto_multistream_parallel_mode;
   sess_options["aicore_num"] = aicore_num;
   sess_options["ge.aicoreNum"] = aicore_num;
-  sess_options["ge.oo.level"] = oo_level;
-  sess_options["oo_level"] = oo_level;
-  sess_options["ge.optimizationSwitch"] = optimization_switch;
-  sess_options["optimization_switch"] = optimization_switch;
-  SetForbiddenClosePassOn(sess_options);
+  // Avoid empty session options overriding the global options initialized by GePlugin.
+  if (!oo_level.empty()) {
+    sess_options["ge.oo.level"] = oo_level;
+  }
   return sess_options;
 }
 
@@ -881,7 +883,6 @@ std::map<std::string, std::string> NpuAttrs::GetInitOptions(const OpKernelConstr
   init_options_["ge.oo.level"] = oo_level;
   init_options_["optimization_switch"] = optimization_switch;
   init_options_["ge.optimizationSwitch"] = optimization_switch;
-  SetForbiddenClosePassOn(init_options_);
   return init_options_;
 }
 
@@ -2730,8 +2731,10 @@ Status NpuAttrs::SetNpuOptimizerAttr(const GraphOptimizationPassOptions &options
   graph_options["compile_hybrid_mode"] = compile_hybrid_mode;
   sess_options["oo_level"] = oo_level;
   sess_options["ge.oo.level"] = oo_level;
-  sess_options["optimization_switch"] = optimization_switch;
-  sess_options["ge.optimizationSwitch"] = optimization_switch;
+  if (!optimization_switch.empty()) {
+    sess_options["optimization_switch"] = optimization_switch;
+    sess_options["ge.optimizationSwitch"] = optimization_switch;
+  }
 
   init_options_["profiling_mode"] = std::to_string(static_cast<int32_t>(profiling_mode));
   init_options_[ge::OPTION_EXEC_PROFILING_MODE] = std::to_string(static_cast<int32_t>(profiling_mode));
@@ -2854,10 +2857,10 @@ void NpuAttrs::LogOptions(const std::map<std::string, std::string> &options) {
 
 // tf场景存在某些不可关闭pass，因此需要默认设置forbidden_close_pass为on，即开启这些不可关闭的pass
 void NpuAttrs::SetForbiddenClosePassOn(std::map<std::string, std::string> &option) {
-  if (option["ge.optimizationSwitch"].empty()) {
-    option["ge.optimizationSwitch"] = "forbidden_close_pass:on";
-  } else {
-    option["ge.optimizationSwitch"].append(";forbidden_close_pass:on");
+  std::string &optimization_switch = option["ge.optimizationSwitch"];
+  if (!optimization_switch.empty()) {
+    optimization_switch.append(";");
   }
+  optimization_switch.append("forbidden_close_pass:on");
 }
 }  // namespace tensorflow

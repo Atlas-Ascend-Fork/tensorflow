@@ -24,6 +24,7 @@ from npu_device.configs.memory_config import MemoryConfig
 
 class NpuConfig(NpuBaseConfig):
     """Set NPU configuration"""
+
     def __init__(self):
         self.graph_run_mode = OptionValue(1, [0, 1])
         self.graph_memory_max_size = OptionValue(None, None)
@@ -31,22 +32,39 @@ class NpuConfig(NpuBaseConfig):
         self.variable_format_optimize = DeprecatedValue([True, False], replacement=None)
         self.enable_scope_fusion_passes = OptionValue(None, None)
         self.fusion_switch_file = OptionValue(None, None)
-        self.precision_mode = OptionValue(None,
-                                          ['force_fp32', 'allow_fp32_to_fp16', 'force_fp16', 'must_keep_origin_dtype',
-                                           'allow_mix_precision', 'cube_fp16in_fp32out', 'allow_mix_precision_fp16',
-                                           'allow_mix_precision_bf16', 'allow_fp32_to_bf16'])
-        self.op_select_implmode = DeprecatedValue(['high_performance', 'high_precision'],
-                                                  replacement='op_precision_mode')
-        self.optypelist_for_implmode = DeprecatedValue(None, replacement='op_precision_mode')
-        self.op_compiler_cache_mode = OptionValue('enable', ['enable', 'disable', 'force'])
+        self.precision_mode = OptionValue(
+            None,
+            [
+                "force_fp32",
+                "allow_fp32_to_fp16",
+                "force_fp16",
+                "must_keep_origin_dtype",
+                "allow_mix_precision",
+                "cube_fp16in_fp32out",
+                "allow_mix_precision_fp16",
+                "allow_mix_precision_bf16",
+                "allow_fp32_to_bf16",
+            ],
+        )
+        self.op_select_implmode = DeprecatedValue(
+            ["high_performance", "high_precision"], replacement="op_precision_mode"
+        )
+        self.optypelist_for_implmode = DeprecatedValue(
+            None, replacement="op_precision_mode"
+        )
+        self.op_compiler_cache_mode = OptionValue(
+            "enable", ["enable", "disable", "force"]
+        )
         self.op_compiler_cache_dir = OptionValue(None, None)
         self.stream_max_parallel_num = OptionValue(None, None)
-        self.ac_parallel_enable = OptionValue(None, ['0', '1'])
-        self.quant_dumpable = OptionValue(None, ['0', '1'])
+        self.ac_parallel_enable = OptionValue(None, ["0", "1"])
+        self.quant_dumpable = OptionValue(None, ["0", "1"])
         self.hcom_parallel = OptionValue(True, [True, False])
         self.hcom_multi_mode = OptionValue(None, None)
         self.is_tailing_optimization = OptionValue(False, [True, False])
-        self.op_debug_level = DeprecatedValue([0, 1, 2, 3, 4], replacement='op_debug_config')
+        self.op_debug_level = DeprecatedValue(
+            [0, 1, 2, 3, 4], replacement="op_debug_config"
+        )
         self.op_debug_config = OptionValue(None, None)
         self.debug_dir = OptionValue(None, None)
         self.modify_mixlist = OptionValue(None, None)
@@ -66,23 +84,35 @@ class NpuConfig(NpuBaseConfig):
         self.execute_times = OptionValue(-1, None)
         self.external_weight = OptionValue(False, [True, False])
         self.memory_config = MemoryConfig()
-        self.jit_compile = OptionValue('auto', ['true', 'false', 'auto'])
+        self.jit_compile = OptionValue("auto", ["true", "false", "auto"])
         self.graph_compiler_cache_dir = OptionValue(None, None)
-        self.input_fusion_size = OptionValue(131072, None) # defualt 128K
+        self.input_fusion_size = OptionValue(131072, None)  # defualt 128K
         self.compile_dynamic_mode = OptionValue(False, [True, False])
         # Configuration for experiment
         self.experimental = NpuExperimentalConfig()
-        self.precision_mode_v2 = OptionValue(None,
-                                             ['fp16', 'origin', 'cube_fp16in_fp32out', 'mixed_float16',
-                                              'mixed_bfloat16', 'cube_hif8', 'mixed_hif8'])
+        self.precision_mode_v2 = OptionValue(
+            None,
+            [
+                "fp16",
+                "origin",
+                "cube_fp16in_fp32out",
+                "mixed_float16",
+                "mixed_bfloat16",
+                "cube_hif8",
+                "mixed_hif8",
+            ],
+        )
         self.export_compile_stat = OptionValue(1, [0, 1, 2])
         self.aicore_num = OptionValue(None, None)
         self.oo_constant_folding = OptionValue(True, [True, False])
         self.input_batch_cpy = OptionValue(False, [True, False])
-        self.shape_generalization_mode = OptionValue("STRICT", ["STRICT", "FULL", "ADAPTIVE"])
+        self.shape_generalization_mode = OptionValue(
+            "STRICT", ["STRICT", "FULL", "ADAPTIVE"]
+        )
         self.all_tensor_not_empty = OptionValue(False, [True, False])
         self.auto_multistream_parallel_mode = OptionValue(None, None)
-        self.oo_level = OptionValue("O3", ["O0", "O1", "O2", "O3"])
+        # GE supports only O1 and O3 for ge.oo.level.
+        self.oo_level = OptionValue("O3", ["O1", "O3"])
         self.optimization_switch = OptionValue(None, None)
 
         super(NpuConfig, self).__init__()
