@@ -63,3 +63,5 @@
   - [What Do I Do If Operator ReduceSum Has Poor Performance on a Network?](./faq/networktest_reducesum_low_performance.md)
   - [An Error Is Reported When import tensorflow Is Executed After TensorFlow 2.6.5 Is Installed](./faq/tensorFlow-2-6-5_import_error.md)
   - [How Do I Fix Application Errors Caused by Model Execution on Multiple Devices?](./faq/multi-device_model_error.md)
+
+- [TF Adapter 2.x API<a name="sub_menu"></a>](../apiref/README.md)

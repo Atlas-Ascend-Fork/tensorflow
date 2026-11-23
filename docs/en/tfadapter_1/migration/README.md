@@ -113,7 +113,7 @@
   - [What Do I Do When an Error Indicating Uninitialized Variables Is Reported During Training?](./faq/tf_keras_backend_zeros_uninitialized_variable.md)
   - [What Do I Do If "get rank id error" Occurred When Distributed Training Is Performed?](./faq/get_rank_id_error_distributed_training.md)
   - [What Do I Do If the HCCL Fails to Initialize the NIC and the HCCP Returns Error Code ret\[-17\]?](./faq/hccl_init_ret-17_error.md)
-  - [hat Do I Do If the GetNext Operator Times Out and Returns Error Code E30008?](./faq/getnext_timeout_e30008_error.md)
+  - [What Do I Do If the GetNext Operator Times Out and Returns Error Code E30008?](./faq/getnext_timeout_e30008_error.md)
   - [How Do I Fix Application Errors Caused by Model Execution on Multiple Devices?](./faq/multi-device_model_error.md)
 
 - [TF Adapter 1.x API<a name="sub_menu"></a>](../apiref/README.md)
