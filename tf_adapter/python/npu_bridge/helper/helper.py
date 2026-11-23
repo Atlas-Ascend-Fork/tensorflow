@@ -29,4 +29,4 @@ def get_gen_ops():
     return npu_bridge_handle
 
 
-VERSION = "v1.15.0"
+version = "v1.15.0"
