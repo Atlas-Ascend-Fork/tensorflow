@@ -28,7 +28,11 @@ def shard_and_rebatch_dataset(dataset, global_bs):
     if global_npu_ctx() is None or global_npu_ctx().workers_num <= 1:
         return dataset, global_bs
     if global_bs % global_npu_ctx().workers_num != 0:
-        raise ValueError('Batch size must be divisible by num npus: {}'.format(global_npu_ctx().workers_num))
+        raise ValueError(
+            "Batch size must be divisible by num npus: {}".format(
+                global_npu_ctx().workers_num
+            )
+        )
 
     batch_size = int(global_bs) / global_npu_ctx().workers_num
     dataset = dataset.shard(global_npu_ctx().workers_num, global_npu_ctx().worker_id)
@@ -41,9 +45,9 @@ def _all_reduce(values, reduction, fusion, fusion_id, group):
     workers_num = global_npu_ctx().workers_num
 
     mean_reduce = False
-    if reduction == 'mean':
+    if reduction == "mean":
         mean_reduce = True
-        reduction = 'sum'
+        reduction = "sum"
 
     reduced_values = []
     for value in values:
@@ -60,22 +64,34 @@ def _all_reduce(values, reduction, fusion, fusion_id, group):
                 else:
                     reduced_values.append(tf.divide(reduced_value, typed_workers_num))
             else:
-                reduced_values.append(tf.multiply(reduced_value, tf.cast(1, reduced_value.dtype)))
+                reduced_values.append(
+                    tf.multiply(reduced_value, tf.cast(1, reduced_value.dtype))
+                )
     return reduced_values
 
 
-def all_reduce(values, reduction="mean", fusion=1, fusion_id=-1, group="hccl_world_group"):
+def all_reduce(
+    values, reduction="mean", fusion=1, fusion_id=-1, group="hccl_world_group"
+):
     """NPU implemented all_reduce"""
     if global_npu_ctx() is None or not global_npu_ctx().is_cluster_worker():
         logging.info("Skip all reduce as current process is not npu cluster worker")
         return values
 
-    if isinstance(values, (list, tuple,)):
+    if isinstance(
+        values,
+        (
+            list,
+            tuple,
+        ),
+    ):
         is_list_value = True
     else:
         is_list_value = False
         values = [values]
-    reduced_values = _all_reduce([v for v in values if v is not None], reduction, fusion, fusion_id, group)
+    reduced_values = _all_reduce(
+        [v for v in values if v is not None], reduction, fusion, fusion_id, group
+    )
     results = [None if v is None else reduced_values.pop(0) for v in values]
     return results if is_list_value else results[0]
 
@@ -83,7 +99,9 @@ def all_reduce(values, reduction="mean", fusion=1, fusion_id=-1, group="hccl_wor
 @npu_compat_function
 def _broadcast(values, root_rank, fusion, fusion_id, group):
     for value in values:
-        value.assign(hccl_ops.broadcast([value], root_rank, fusion, fusion_id, group)[0])
+        value.assign(
+            hccl_ops.broadcast([value], root_rank, fusion, fusion_id, group)[0]
+        )
 
 
 def broadcast(values, root_rank=0, fusion=2, fusion_id=0, group="hccl_world_group"):
@@ -91,14 +109,21 @@ def broadcast(values, root_rank=0, fusion=2, fusion_id=0, group="hccl_world_grou
     if global_npu_ctx() is None or not global_npu_ctx().is_cluster_worker():
         logging.info("Skip broadcast as current process is not npu cluster worker")
         return
-    if isinstance(values, (list, tuple,)):
+    if isinstance(
+        values,
+        (
+            list,
+            tuple,
+        ),
+    ):
         _broadcast(values, root_rank, fusion, fusion_id, group)
     else:
         _broadcast([values], root_rank, fusion, fusion_id, group)
 
 
-def npu_distributed_keras_optimizer_wrapper(optimizer, reduce_reduction="mean", fusion=1, fusion_id=-1,
-                                            group="hccl_world_group"):
+def npu_distributed_keras_optimizer_wrapper(
+    optimizer, reduce_reduction="mean", fusion=1, fusion_id=-1, group="hccl_world_group"
+):
     """NPU implemented keras optimizer"""
     optimizer = tf.keras.optimizers.get(optimizer)
     org_apply_gradients = optimizer.apply_gradients
@@ -108,8 +133,14 @@ def npu_distributed_keras_optimizer_wrapper(optimizer, reduce_reduction="mean", 
     def _npu_distribute_apply_gradients(grads_and_vars, *args, **kwargs):
         grads, variables = zip(*grads_and_vars)
         with npu_optimizer_scope():
-            return org_apply_gradients(zip(all_reduce(grads, reduce_reduction, fusion, fusion_id, group), variables),
-                                       *args, **kwargs)
+            return org_apply_gradients(
+                zip(
+                    all_reduce(grads, reduce_reduction, fusion, fusion_id, group),
+                    variables,
+                ),
+                *args,
+                **kwargs,
+            )
 
     def _npu_get_gradients(*args, **kwargs):
         with npu_gradients_scope():
@@ -120,7 +151,7 @@ def npu_distributed_keras_optimizer_wrapper(optimizer, reduce_reduction="mean", 
             return org_compute_gradients(*args, **kwargs)
 
     optimizer.apply_gradients = _npu_distribute_apply_gradients
-    optimizer.get_gradient = _npu_get_gradients
+    optimizer.get_gradients = _npu_get_gradients
     optimizer._compute_gradients = _npu_compute_gradients
     return optimizer
 
