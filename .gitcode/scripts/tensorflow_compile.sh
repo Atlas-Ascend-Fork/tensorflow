@@ -57,7 +57,14 @@ source /home/jenkins/Ascend/cann/bin/setenv.bash
 echo "Build ${REPOSITORY_NAME}."
 cd ${WORKSPACE}/ || exit
 old_branches=("r1.5.0")
-if [[ "${old_branches[@]}" == "${GIT_TARGET_BRANCH}" ]];then
+is_old_branch=false
+for _old_branch in "${old_branches[@]}"; do
+  if [ "${_old_branch}" = "${GIT_TARGET_BRANCH}" ]; then
+    is_old_branch=true
+    break
+  fi
+done
+if [ "${is_old_branch}" = true ];then
   echo "The TF branch is ${GIT_TARGET_BRANCH}"
   LOG_DO sh scripts/build.sh -j${THREAD_NUMBER}
 elif [[ "${task_name}" =~ ^Compile_Ascend_X86_TF(_ubuntu24)?$ ]]; then
