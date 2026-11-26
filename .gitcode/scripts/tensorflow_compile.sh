@@ -76,6 +76,16 @@ if [ $ret -ne 0 ]; then
     echo "Build failed with exit code $ret"
     exit $ret
 fi
+if [[ "${task_name}" == "Compile_Ascend_X86" ]]; then
+    compile_package_name=$(ls "${WORKSPACE}/output" | grep -E '\.tar$' | head -n1)
+    if [[ -z "${compile_package_name}" ]]; then
+        echo "No .tar package found in output!"
+        exit 1
+    fi
+    target_name="tfadapter_x86.tar"
+    echo "Renaming package: ${compile_package_name} -> ${target_name}"
+    mv "${WORKSPACE}/output/${compile_package_name}" "${WORKSPACE}/output/${target_name}"
+fi
 if [[ "${task_name}" == *ubuntu24* ]];then
     if [[ ! "${task_name}" =~ ^Compile_Ascend_X86_TF(_ubuntu24)?$ ]]; then
         compile_package_name=$(ls "${WORKSPACE}/output" | grep -E '\.tar$' | head -n1)
