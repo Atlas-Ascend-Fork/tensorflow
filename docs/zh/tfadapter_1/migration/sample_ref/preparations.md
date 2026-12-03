@@ -68,7 +68,7 @@ ResNet50为一个深度残差网络，可用于对CIFAR-10和ImageNet的1000类�
 
             如果解压后的“train”目录下仍为.tar文件，请在“train”目录下执行以下命令解压。
 
-            `find . -name "*.tar" | while read LINE ; do mkdir -p "${LINE%.tar}"; tar -xvf "${LINE}" -C "${LINE%.tar}"; rm -f "${LINE}"; done`
+            `find . -name "*.tar" | while read LINE ; do mkdir -p "${LINE%.tar}"; tar -xvf "${LINE}" -C "${LINE%.tar}" && rm -f "${LINE}"; done`
 
     4. 检查数据集目录（本示例在“ /data/dataset/“路径下）。
 

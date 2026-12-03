@@ -68,7 +68,7 @@ The directory is organized as follows. \(Only certain involved files are listed.
 
             If a child .tar package is extracted from the  **train**  package, run the following command in the  **train**  directory to decompress the child package:
 
-            `find . -name "*.tar" | while read LINE ; do mkdir -p "${LINE%.tar}"; tar -xvf "${LINE}" -C "${LINE%.tar}"; rm -f "${LINE}"; done`
+            `find . -name "*.tar" | while read LINE ; do mkdir -p "${LINE%.tar}"; tar -xvf "${LINE}" -C "${LINE%.tar}" && rm -f "${LINE}"; done`
 
     4. Check the dataset directory. In this example, the dataset directory is  **/data/dataset/**.
 
