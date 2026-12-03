@@ -54,7 +54,10 @@ Status MemGroupInit(string &group_name) {
   ADP_LOG(INFO) << "rtMemGrpCreate success.";
 
   rtMemGrpShareAttr_t attr{};
-  memset_s(&attr, sizeof(rtMemGrpShareAttr_t), 0, sizeof(rtMemGrpShareAttr_t));
+  errno_t securec_ret = memset_s(&attr, sizeof(rtMemGrpShareAttr_t), 0, sizeof(rtMemGrpShareAttr_t));
+  if (securec_ret != EOK) {
+    return errors::Internal("Call memset_s failed, ret:", securec_ret, ", group_name:", group_name.c_str());
+  }
   attr.admin = 1;
   attr.alloc = 1;
   attr.read = 1;
