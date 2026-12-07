@@ -59,6 +59,63 @@ set +e
 echo "Start run c++ st testcase"
 cd "${WORKSPACE}" || exit 1
 
+# -----------------------------------------------------------------------------------------------------------
+# Pre-place the TensorFlow source archive from the local mirror so that cmake does not have to download it
+# from GitHub at configure time (github.com is not reliably reachable from the build nodes, which makes the
+# gate fail intermittently). cmake/tensorflow.cmake fetches v1.15.0.zip through FetchContent/ExternalProject,
+# and ExternalProject skips the download when the archive already exists in its download directory with a
+# matching hash (otherwise it removes the file and falls back to the original GitHub URL), so a missing or
+# corrupted mirror copy only restores the previous behaviour and can never break the build.
+# Download directory = default ExternalProject PREFIX <name>-prefix/src, evaluated inside the FetchContent
+# sub-build: <CMAKE_BINARY_DIR>/_deps/tensorflow-subbuild/tensorflow-populate-prefix/src/<archive>
+# where <CMAKE_BINARY_DIR> is build/tfadapter (see scripts/build.sh).
+# -----------------------------------------------------------------------------------------------------------
+function prepare_tensorflow_zip() {
+    local tf_zip_name="v1.15.0.zip"
+    # Keep in sync with URL_HASH in cmake/tensorflow.cmake
+    local tf_zip_md5="0ad811d8d59f56ecc1a6032af997ec1d"
+    local tf_mirror_dir="${ASCEND_3RD_LIB_PATH:-/home/jenkins/opensource}"
+    local tf_download_dir="${WORKSPACE}/build/tfadapter/_deps/tensorflow-subbuild/tensorflow-populate-prefix/src"
+    local tf_zip_mirror=""
+    local tf_actual_md5=""
+    local candidate=""
+    for candidate in "${tf_mirror_dir}/${tf_zip_name}" \
+                     "${tf_mirror_dir}/tensorflow-1.15.0.zip" \
+                     "${tf_mirror_dir}/libs/tensorflow/${tf_zip_name}" \
+                     "/home/jenkins/opensource/${tf_zip_name}" \
+                     "/home/jenkins/opensource/tensorflow-1.15.0.zip"; do
+        if [ -f "${candidate}" ]; then
+            tf_zip_mirror="${candidate}"
+            break
+        fi
+    done
+    # Not at a known location: do a bounded search below the mirror directory.
+    if [ -z "${tf_zip_mirror}" ] && [ -d "${tf_mirror_dir}" ]; then
+        tf_zip_mirror=$(find "${tf_mirror_dir}" -maxdepth 3 -type f \( -name "${tf_zip_name}" -o -name "tensorflow-1.15.0.zip" \) 2>/dev/null | head -n 1)
+    fi
+    if [ -z "${tf_zip_mirror}" ]; then
+        echo "[WARN] ${tf_zip_name} is not available under the mirror directory ${tf_mirror_dir}, cmake will download it from GitHub."
+        echo "[WARN] top-level entries of ${tf_mirror_dir}: $(ls -1 "${tf_mirror_dir}" 2>/dev/null | head -n 40 | tr '\n' ' ')"
+        echo "[WARN] files matching *1.15* below ${tf_mirror_dir}: $(find "${tf_mirror_dir}" -maxdepth 3 -iname '*1.15*' 2>/dev/null | head -n 10 | tr '\n' ' ')"
+        return 0
+    fi
+    if command -v md5sum >/dev/null 2>&1; then
+        tf_actual_md5=$(md5sum "${tf_zip_mirror}" 2>/dev/null | awk '{print $1}' || true)
+        if [ "${tf_actual_md5}" != "${tf_zip_md5}" ]; then
+            echo "[WARN] ${tf_zip_mirror} does not match md5 ${tf_zip_md5} (actual: ${tf_actual_md5}), cmake will download ${tf_zip_name} from GitHub."
+            return 0
+        fi
+    fi
+    if mkdir -p "${tf_download_dir}" && cp -f "${tf_zip_mirror}" "${tf_download_dir}/${tf_zip_name}"; then
+        echo "[INFO] Pre-placed ${tf_zip_mirror} to ${tf_download_dir}/${tf_zip_name} (md5 ${tf_zip_md5}), the GitHub download will be skipped."
+    else
+        echo "[WARN] Failed to pre-place ${tf_zip_name} to ${tf_download_dir}, cmake will download it from GitHub."
+    fi
+    return 0
+}
+prepare_tensorflow_zip
+
+
 sudo localedef -i en_US -f UTF-8 en_US.UTF-8
 LOG_DO sh scripts/build.sh -s
 ret=$?
