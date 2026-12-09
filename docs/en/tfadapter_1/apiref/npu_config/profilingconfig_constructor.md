@@ -21,7 +21,7 @@ profiling_options=None
 
 - **profiling_options**: input, profiling configuration options.
 
-  For supported options, refer to the environment variable [PROFILING_OPTIONS](https://gitcode.com/cann/oam-tools/blob/master/docs/en/user_guide/env-vars/PROFILING_OPTIONS.md).
+  For supported options, refer to the environment variable [PROFILING_OPTIONS](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/env-vars/PROFILING_OPTIONS.md).
 
    Example:
 

@@ -138,7 +138,7 @@ This option applies to static and dynamic shape graph scenarios. You can enable 
 > [!NOTE]NOTE
 >
 > - This option is used only for recommendation networks.
-> - To use this function in dynamic shape multi-stream mode, you need to first enable dynamic shape multi-stream by setting the environment variable ENABLE_DYNAMIC_SHAPE_MULTI_STREAM, and then configure this option. For details about environment variables, see [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/maintenref/envvar/envref_07_0001.html).
+> - To use this function in dynamic shape multi-stream mode, you need to first enable dynamic shape multi-stream by setting the environment variable ENABLE_DYNAMIC_SHAPE_MULTI_STREAM, and then configure this option. For details about environment variables, see [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/maintenref/envvar/envref_07_0001.html).
 
 Example:
 

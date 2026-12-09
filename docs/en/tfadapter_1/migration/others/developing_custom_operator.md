@@ -19,4 +19,4 @@ If the TensorFlow network contains operators that are not supported by CANN, you
 3. Build and deploy the operator project. Build and generate the custom operator installation package, install the operator package, and deploy the custom operator to the operator acceleration library.
 4. Call the operator in TensorFlow.
 
-For details about the preceding process, see [Ascend C Operator Development](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/programug/Ascendcopdevg/atlas_ascendc_map_10_0002.html).
+For details about the preceding process, see [Ascend C Operator Development](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/programug/Ascendcopdevg/atlas_ascendc_map_10_0002.html).

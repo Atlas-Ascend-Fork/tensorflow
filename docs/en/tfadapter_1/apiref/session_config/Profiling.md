@@ -13,11 +13,11 @@ Example:
 custom_op.parameter_map["profiling_mode"].b = True
 ```
 
-Note: The priority of this configuration item is higher than that of the environment variable PROFILING_MODE. For details about the environment variable, see Profile Data Collection in [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/maintenref/envvar/envref_07_0001.html).
+Note: The priority of this configuration item is higher than that of the environment variable PROFILING_MODE. For details about the environment variable, see Profile Data Collection in [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/930/maintenref/envvar/envref_07_0001.html).
 
 ## profiling_options
 
-Profiling configuration options. For supported options, refer to the environment variable [PROFILING_OPTIONS](https://gitcode.com/cann/oam-tools/blob/master/docs/en/user_guide/env-vars/PROFILING_OPTIONS.md).
+Profiling configuration options. For supported options, refer to the environment variable [PROFILING_OPTIONS](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/en/user_guide/env-vars/PROFILING_OPTIONS.md).
 
 Example:
 

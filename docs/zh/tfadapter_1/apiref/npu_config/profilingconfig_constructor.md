@@ -21,7 +21,7 @@ profiling_options=None
 
 - **profiling_options**：输入，Profiling配置选项。
 
-  支持的配置选项可参见环境变量[PROFILING_OPTIONS](https://gitcode.com/cann/oam-tools/blob/master/docs/zh/user_guide/env-vars/PROFILING_OPTIONS.md)。
+  支持的配置选项可参见环境变量[PROFILING_OPTIONS](https://gitcode.com/cann/oam-tools/blob/9.3.0/docs/zh/user_guide/env-vars/PROFILING_OPTIONS.md)。
 
     配置示例：
 
