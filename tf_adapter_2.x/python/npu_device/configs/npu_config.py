@@ -76,7 +76,7 @@ class NpuConfig(NpuBaseConfig):
         self.deterministic = OptionValue(0, [0, 1])
         self.op_precision_mode = OptionValue(None, None)
         self.graph_exec_timeout = OptionValue(None, None)
-        self.topo_sorting_mode = OptionValue(None, [0, 1, None])
+        self.topo_sorting_mode = OptionValue(None, [0, 1, 2, 3, None])
         self.customize_dtypes = OptionValue(None, None)
         self.overflow_flag = OptionValue(1, [0, 1])
         self.stream_sync_timeout = OptionValue(-1, None)

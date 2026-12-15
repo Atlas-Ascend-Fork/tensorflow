@@ -62,7 +62,12 @@ def _all_reduce(values, reduction, fusion, fusion_id, group):
                 if is_float:
                     reduced_values.append(tf.multiply(reduced_value, typed_workers_num))
                 else:
-                    reduced_values.append(tf.divide(reduced_value, typed_workers_num))
+                    reduced_values.append(
+                        tf.cast(
+                            tf.divide(reduced_value, typed_workers_num),
+                            reduced_value.dtype,
+                        )
+                    )
             else:
                 reduced_values.append(
                     tf.multiply(reduced_value, tf.cast(1, reduced_value.dtype))

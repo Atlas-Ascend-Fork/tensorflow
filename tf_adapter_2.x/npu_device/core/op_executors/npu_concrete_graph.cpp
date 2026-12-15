@@ -116,13 +116,18 @@ void NpuConcreteGraph::RunImpl(TFE_Context *context, NpuDevice *device, int tf_n
     if (loop_type_ == LoopType::NPU_LOOP || loop_type_ == LoopType::HOST_LOOP || kDumpExecutionDetail) {
       LOG(INFO) << "Start run ge graph " << GeGraphId() << " pin to cpu, loop size " << iterations_per_loop;
     }
+    TensorDataTypes output_types;
+    output_types.reserve(output_handles_.size());
+    for (size_t i = 0UL; i < output_handles_.size(); ++i) {
+      output_types.emplace_back(OutputTypes()[static_cast<size_t>(produced_outputs_[i])]);
+    }
     npu::Timer timer("Graph engine run ", iterations_per_loop, " times for graph ", GeGraphId());
     timer.Start();
+
     int64_t times = 0;
     do {
       device->RunGeGraphPin2Cpu(context, GeGraphId(), static_cast<int>(input_handles_.size()), input_handles_.data(),
-                                OutputTypes(), static_cast<int>(output_handles_.size()), output_handles_.data(),
-                                status);
+                                output_types, static_cast<int>(output_handles_.size()), output_handles_.data(), status);
     } while (++times < iterations_per_loop && loop_type_ == LoopType::HOST_LOOP);
     timer.Stop();
   }
