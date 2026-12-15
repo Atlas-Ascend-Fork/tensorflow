@@ -61,7 +61,7 @@ Before model porting to the  AI processor, prepare a training model developed on
 
         | Option | Description | Required |
         | --- | --- | --- |
-        | -i | Path of the training script to be ported, which must be a folder path.<br>Notes:<br><br>  - The tool scans and ports only the .py files in the folder specified by the -i option.<br>  - If the original scripts are stored in different directories, you are advised to arrange them in the same directory or run the porting commands in sequence in each directory. | Yes |
+        | -i | Root directory of the scripts to port. A single file is not accepted. The tool scans .py files in this directory and its subdirectories, preserving their relative paths in the output. | Yes |
         | -o | Path of the ported script. The path cannot be a subdirectory of the original script path.<br>Optional. If it is not specified, the current path is used by default, for example, output_npu_20210401150929/xxx_npu_20210401150929. | No |
         | -r | Path of the porting report. The path cannot be a subdirectory of the original script path.<br>Optional. If it is not specified, the current path is used by default, for example, report_npu_20210401150929. | No |
         | -m | Python execution entry point file.<br>If the tf.keras/hvd API is used and the script does not contain the main function, NPU resource initialization and NPU training configuration cannot be performed as the porting tool cannot identify the entry function.<br>In that case, you need to use -m to specify the entry point file for Python execution, so that the tool can completely port the user script for subsequent training.<br>Example: -m /root/models/xxx.py | No |

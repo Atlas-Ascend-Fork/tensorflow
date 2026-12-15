@@ -63,7 +63,7 @@ Before porting a model to the  AI processor, prepare a model developed in Tensor
 
     | Option | Description | Required |
     | --- | --- | --- |
-    | -i | Path of the training script to be ported. The path must be a folder.<br>  - The tool scans and ports only the .py files in the folder specified by the -i option.<br>  - You are advised to put all necessary files in the same directory. Otherwise, you need to run the porting command in each directory. | Yes |
+    | -i | Root directory of the scripts to port. A single file is not accepted. The tool scans .py files in this directory and its subdirectories, preserving their relative paths in the output. | Yes |
     | -o | Path of the ported script. The path cannot be a subdirectory of the original script path.<br>Defaults to the current path, for example, output_npu_20220517172706/xxx_npu_20220517172706. | No |
     | -r | Path of the porting report. The path cannot be a subdirectory of the original script path.<br>Defaults to the current path, for example, report_npu_20220517172706. | No |
     | -m | Python execution entry point file.<br>If the original script does not contain the main function, the tool cannot identify the entry point function, resulting in the failure of NPU resource initialization and NPU training configuration.<br>In that case, you must use -m to specify the entry point file for Python execution, so that the tool can completely port the user script for subsequent training.<br>Example: -m /root/models/xxx.py | No |
