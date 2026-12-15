@@ -48,7 +48,9 @@ Ascend provides the adaptation plugin TF Adapter for interconnecting with the de
 
 ## Upgrading the Plugin Package
 
-To upgrade the TF Adapter package, uninstall the old package and then install the new package.
+If the old wheel was installed with `pip install -t` outside the current Python virtual environment, skip the uninstall steps below. Use the same interpreter to run `python3 -m pip install -t /path/to/new-tfplugin-dir /path/to/new-plugin.whl` with a new, empty target directory. Replace the old plugin directory in the application's `PYTHONPATH` with the new directory and restart the processes that use the plugin. Keep any other required paths.
+
+For other installation methods, uninstall the old package before installing the new wheel.
 
 1. Uninstall the TF Adapter package.
     - **Scenario 1**: TF Adapter 8.0.0 is packaged in .whl format for the first time. If a version earlier than TF Adapter 8.0.0 is installed in your environment, perform the following steps to uninstall it.
@@ -72,12 +74,10 @@ To upgrade the TF Adapter package, uninstall the old package and then install th
 
 ## Uninstalling the Plugin Package
 
-To uninstall the TF Adapter package, run the following commands:
+For an installation managed by the current Python environment, run `python3 -m pip show npu_device` to confirm that `Location` identifies the installation you intend to remove. Then run:
 
 ```bash
-## Set the environment variable to specify the path of the Python library of TF Adapter.
-export PYTHONPATH=${TFPLUGIN_INSTALL_PATH}:$PYTHONPATH
-
-# Uninstall the adaptation plugin package of TensorFlow 2.6.5.
-pip3 uninstall -y npu_device
+python3 -m pip uninstall -y npu_device
 ```
+
+If `pip install -t` placed the plugin outside the current virtual environment, putting that directory on `PYTHONPATH` may still leave the installed files in place even when `pip uninstall` returns success. Remove the plugin directory from the application's `PYTHONPATH` and restart the application. For file cleanup in a shared target directory, use the plugin's `*.dist-info/RECORD` to verify file ownership.

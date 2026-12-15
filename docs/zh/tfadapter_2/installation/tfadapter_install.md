@@ -48,7 +48,9 @@
 
 ## 升级插件包
 
-若您需要升级TF Adapter插件包，需要先卸载，再安装。
+如果旧 wheel 通过 `pip install -t` 安装到当前 Python 虚拟环境之外，请跳过下面的卸载步骤。使用同一 Python 解释器运行 `python3 -m pip install -t /path/to/new-tfplugin-dir /path/to/new-plugin.whl`，将新版插件安装到新的空目录。将应用 `PYTHONPATH` 中的旧插件目录替换为新目录，保留其他需要的路径，然后重启使用该插件的进程。
+
+其他安装方式请按下面的步骤先卸载旧版本，再安装新版本。
 
 1. 卸载TF Adapter软件包。
     - **场景1**：TF Adapter 8.0.0版本首次采用whl打包形式，若您环境中安装的是TF Adapter 8.0.0之前版本，需要参见以下步骤卸载。
@@ -72,12 +74,10 @@
 
 ## 卸载插件包
 
-安装完TF Adapter插件包后，若您需要卸载，可执行如下命令。
+对于当前 Python 环境管理的安装，先用 `python3 -m pip show npu_device` 确认 `Location` 指向待卸载的安装，再执行：
 
 ```bash
-## 设置环境变量，指定TF Adapter软件Python库所在路径
-export PYTHONPATH=${TFPLUGIN_INSTALL_PATH}:$PYTHONPATH
-
-# 卸载TensorFlow 2.6.5框架适配插件包
-pip3 uninstall -y npu_device
+python3 -m pip uninstall -y npu_device
 ```
+
+若插件通过 `pip install -t` 安装到当前虚拟环境之外，即使将目标目录加入 `PYTHONPATH`，`pip uninstall` 也可能返回成功但保留原文件。先从应用的 `PYTHONPATH` 中移除该插件目录并重启应用。若需清理共享目录中的文件，请根据插件的 `*.dist-info/RECORD` 核对文件归属。
