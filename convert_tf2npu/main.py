@@ -24,66 +24,53 @@ import config
 
 def get_para_input(arg):
     """Get input directory parameter"""
-    input_dir = os.path.abspath(arg)
-    if str(input_dir).endswith('/'):
-        input_dir = input_dir[:-1]
-    input_dir = input_dir.replace('\\', '/')
-    return input_dir
+    return util.resolve_path(arg)
 
 
 def get_para_output(arg):
     """Get output directory parameter"""
-    output = os.path.abspath(arg)
-    if str(output).endswith('/'):
-        output = output[:-1]
-    output = output.replace('\\', '/')
-    return output
+    return util.resolve_path(arg)
 
 
 def get_para_report(arg, report_suffix):
     """Get report directory parameter"""
-    report = os.path.abspath(arg)
-    if str(report).endswith('/'):
-        report = report[:-1]
-    report = os.path.join(report, report_suffix)
-    report = report.replace('\\', '/')
-    return report
+    report = util.resolve_path(arg)
+    return os.path.join(report, report_suffix)
 
 
 def get_para_main(arg):
     """Get absolute path for main.py"""
-    main_file = ""
     if os.path.isfile(arg):
-        main_file = os.path.abspath(arg)
-        main_path = os.path.dirname(main_file)
-        select_file = os.path.basename(main_file)
-        main_path = main_path.replace('\\', '/')
-        main_file = os.path.join(main_path, select_file)
-    else:
-        raise ValueError("--main args must be existing files")
-    return main_file
+        return util.resolve_path(arg)
+    raise ValueError("--main args must be existing files")
 
 
 def get_para_distributed_mode(arg):
     """Get distributed mode parameter"""
     if arg not in ["horovod", "tf_strategy"]:
-        raise ValueError("--distributed_mode or -d must be one of ['horovod', 'tf_strategy']")
+        raise ValueError(
+            "--distributed_mode or -d must be one of ['horovod', 'tf_strategy']"
+        )
     return arg
 
 
 def para_check_and_set(argv):
     """Verify validation and set parameters"""
     input_dir = "npu_input"
-    support_list = os.path.join(os.path.dirname(os.path.abspath(__file__)), config.param_config.support_list_filename)
-    output = "output" + util_global.get_value('timestap')
-    report = "report" + util_global.get_value('timestap')
+    support_list = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        config.param_config.support_list_filename,
+    )
+    output = "output" + util_global.get_value("timestap")
+    report = "report" + util_global.get_value("timestap")
     report_suffix = report
     main_file = ""
     distributed_mode = ""
 
     try:
-        opts, _ = getopt.getopt(argv, config.param_config.short_opts,
-                                config.param_config.long_opts)
+        opts, _ = getopt.getopt(
+            argv, config.param_config.short_opts, config.param_config.long_opts
+        )
     except getopt.GetoptError:
         print(config.param_config.opt_err_prompt)
         sys.exit(2)
@@ -103,34 +90,41 @@ def para_check_and_set(argv):
         elif opt in ("-m", "--main"):
             main_file = get_para_main(arg)
         elif opt in ("-c", "--compat"):
-            util_global.set_value('is_compat_v1', True)
+            util_global.set_value("is_compat_v1", True)
         elif opt in ("-d", "--distributed_mode"):
             distributed_mode = get_para_distributed_mode(arg)
 
     if input_dir == "npu_input":
         raise ValueError("Please check -i or --input.")
 
-    if input_dir + '/' in output + '/' or input_dir + '/' in report + '/':
-        print("<output> or <report> could not be the subdirectory of <input>, please try another option.")
+    if (
+        distributed_mode == "horovod"
+        and "c" in config.param_config.short_opts
+        and not util_global.get_value("is_compat_v1", False)
+    ):
+        print(
+            "Horovod distribute mode is only supported in compat.v1 mode now! Please wait for our later updates."
+        )
         sys.exit(2)
 
-    if distributed_mode == "horovod" and 'c' in config.param_config.short_opts \
-        and not util_global.get_value('is_compat_v1', False):
-        print("Horovod distribute mode is only supported in compat.v1 mode now! Please wait for our later updates.")
-        sys.exit(2)
-
-    util.check_input_and_output_dir(input_dir, output)
-    util_global.set_value('input', input_dir)
-    util_global.set_value('list', support_list)
-    util_global.set_value('output', output)
-    util_global.set_value('report', report)
-    util_global.set_value('main', main_file)
-    util_global.set_value('distributed_mode', distributed_mode)
+    input_dir = util.resolve_path(input_dir)
+    output = util.resolve_path(output)
+    report = util.resolve_path(report)
+    input_dir, output, report = util.check_input_and_output_dir(
+        input_dir, output, report
+    )
+    util_global.set_value("input", input_dir)
+    util_global.set_value("list", support_list)
+    util_global.set_value("output", output)
+    util_global.set_value("report", report)
+    util_global.set_value("main", main_file)
+    util_global.set_value("distributed_mode", distributed_mode)
     init_loggers(report)
+
 
 if __name__ == "__main__":
     util_global.init()
-    util_global.set_value('already_check_distributed_mode_arg', False)
-    util_global.set_value('already_check_main_arg', False)
+    util_global.set_value("already_check_distributed_mode_arg", False)
+    util_global.set_value("already_check_main_arg", False)
     para_check_and_set(sys.argv[1:])
     conver()
