@@ -232,9 +232,12 @@ def set_iteration_per_loop(sess, train_op, iterations_per_loop=1):
     An Operation named IterationOp that executes all its inputs.
     """
     if not isinstance(train_op, ops.Operation):
+        op_type = getattr(
+            getattr(train_op, "dtype", None), "name", type(train_op).__name__
+        )
         raise ValueError(
             "The incoming 'train_op' type is '%s', "
-            "and the need type is 'Operation'" % (train_op.dtype.name)
+            "and the need type is 'Operation'" % (op_type)
         )
     check_positive_integer(iterations_per_loop, "iterations_per_loop")
     if iterations_per_loop == 1:
@@ -293,9 +296,12 @@ class IterationPerLoop:
         An Operation named IterationOp that executes all its inputs.
         """
         if not isinstance(train_op, ops.Operation):
+            op_type = getattr(
+                getattr(train_op, "dtype", None), "name", type(train_op).__name__
+            )
             raise ValueError(
                 "The incoming 'train_op' type is '%s', "
-                "and the need type is 'Operation'" % (train_op.dtype.name)
+                "and the need type is 'Operation'" % (op_type)
             )
 
         self._iterations_per_loop_var = create_or_get_var(_ITERATIONS_PER_LOOP_VAR)
@@ -361,7 +367,10 @@ def fair_division(inputs, number):
             for item in input_list:
                 if item not in large_number_list and item.root_rank_id < 0:
                     res += item.size
-            average_size = res // (size - len(large_number_list))
+            left = size - len(large_number_list)
+            if left <= 1:
+                return res
+            average_size = res // left
             for item in input_list:
                 if (
                     item not in large_number_list
