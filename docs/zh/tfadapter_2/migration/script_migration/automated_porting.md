@@ -56,7 +56,7 @@
     进入迁移工具所在目录“$\{TFPLUGIN_INSTALL_PATH\}/npu_device/convert_tf2npu/”，执行命令可同时完成脚本扫描和自动迁移，例如：
 
     ```bash
-    python3 main.py -i /root/models/examples/test -m /root/models/example/test/test.py
+    python3 main.py -i /root/models/examples/test -m /root/models/examples/test/test.py
     ```
 
     其中main.py为工具入口脚本，参数说明如下所示：

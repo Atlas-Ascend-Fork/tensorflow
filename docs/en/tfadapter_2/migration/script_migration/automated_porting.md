@@ -56,7 +56,7 @@ Before porting a model to the  AI processor, prepare a model developed in Tensor
     Go to the porting tool directory **$\{TFPLUGIN_INSTALL_PATH\}/npu_device/convert_tf2npu/** and run the following command to perform both script scanning and automated porting:
 
     ```bash
-    python3 main.py -i /root/models/examples/test -m /root/models/example/test/test.py
+    python3 main.py -i /root/models/examples/test -m /root/models/examples/test/test.py
     ```
 
     **main.py**  is the entry script of the tool. The following table describes the options.
