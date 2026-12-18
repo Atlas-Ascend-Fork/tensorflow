@@ -118,7 +118,7 @@ class DeviceInfo:
 
     def is_master_node(self):
         """Determines whether the current node is the primary node."""
-        return self._index == self._root_rank
+        return str(self._index) == str(self._root_rank)
 
 
 class NPUBasics(object):
@@ -159,7 +159,7 @@ class NPUBasics(object):
         try:
             with open(file_name, "r", encoding="UTF-8") as f:
                 content = f.read()
-                data = json.loads(content, encoding="UTF-8")
+                data = json.loads(content)
 
                 # 1. Get the device_info and check it.
                 device_info = data.get("device_info")
