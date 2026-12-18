@@ -286,7 +286,7 @@ def scan_file(path, file_name, api, lineno):
     # when there are tf apis used in script, analysis report will be generated
     report = util_global.get_value("generate_dir_report")
     if script_name:
-        report = report.append(analyse_result)
+        report = pd.concat([report, analyse_result], ignore_index=True)
         util_global.set_value("generate_dir_report", report)
 
 
