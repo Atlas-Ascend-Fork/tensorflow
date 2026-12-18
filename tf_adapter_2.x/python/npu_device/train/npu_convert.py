@@ -44,16 +44,18 @@ def parse_star_ver(ver=str):
     low = ""
     high = ""
     for c in ver:
-        if c != '*':
+        if c != "*":
             low = low + c
             high = high + c
         else:
-            low = '{}0'.format(low)
-            high = '{}999'.format(high)
-    for i in range(low.count('.'), _DOT_NUM):
-        low = '{}.0'.format(low)
-        high = '{}.999'.format(high)
-    _version_range.append([[int(x) for x in low.split('.')], [int(x) for x in high.split('.')]])
+            low = "{}0".format(low)
+            high = "{}999".format(high)
+    for i in range(low.count("."), _DOT_NUM):
+        low = "{}.0".format(low)
+        high = "{}.999".format(high)
+    _version_range.append(
+        [[int(x) for x in low.split(".")], [int(x) for x in high.split(".")]]
+    )
     return True
 
 
@@ -63,13 +65,13 @@ def parse_range_version(ver=str):
     :param ver: version strings
     :return: True or False
     """
-    v = ver.split('~')
+    v = ver.split("~")
     low = v[0]
     high = v[1]
-    if low.count('.') != _DOT_NUM or high.count('.') != _DOT_NUM:
+    if low.count(".") != _DOT_NUM or high.count(".") != _DOT_NUM:
         return False
-    low_ver = [int(x) for x in low.split('.')]
-    high_ver = [int(x) for x in high.split('.')]
+    low_ver = [int(x) for x in low.split(".")]
+    high_ver = [int(x) for x in high.split(".")]
     if low_ver > high_ver:
         return False
     _version_range.append([low_ver, high_ver])
@@ -82,7 +84,9 @@ def parse_version(ver=str):
     :param ver: version strings
     :return: True
     """
-    _version_range.append([[int(x) for x in ver.split('.')], [int(x) for x in ver.split('.')]])
+    _version_range.append(
+        [[int(x) for x in ver.split(".")], [int(x) for x in ver.split(".")]]
+    )
     return True
 
 
@@ -92,14 +96,22 @@ def check_version_format(version=str):
     :param version: version strings
     :return: True or False
     """
-    if version.replace('.', '0').replace('~', '0').replace('*', '0').isdecimal() is False:
+    if (
+        version.replace(".", "0").replace("~", "0").replace("*", "0").isdecimal()
+        is False
+    ):
         return False
-    if ('*' in version and '~' in version) \
-            or version.startswith('~') or version.endswith('~') \
-            or version.startswith('.') or version.endswith('.') \
-            or version.count('*') > 1 or version.count('~') > 1:
+    if (
+        ("*" in version and "~" in version)
+        or version.startswith("~")
+        or version.endswith("~")
+        or version.startswith(".")
+        or version.endswith(".")
+        or version.count("*") > 1
+        or version.count("~") > 1
+    ):
         return False
-    if '*' in version and version.endswith('*') is False:
+    if "*" in version and version.endswith("*") is False:
         return False
     return True
 
@@ -110,15 +122,13 @@ def parse_version_range(version=str):
     :param version: version strings
     :return: True or False
     """
-    if '*' in version:
-        parse_star_ver(version)
-    elif '~' in version:
-        parse_range_version(version)
-    elif version.count('.') == _DOT_NUM:
-        parse_version(version)
-    else:
-        return False
-    return True
+    if "*" in version:
+        return parse_star_ver(version)
+    elif "~" in version:
+        return parse_range_version(version)
+    elif version.count(".") == _DOT_NUM:
+        return parse_version(version)
+    return False
 
 
 def verify_version():
@@ -127,7 +137,7 @@ def verify_version():
     :return: True or False
     """
     version = tf.__version__
-    ver = [int(x) for x in version.split('.')]
+    ver = [int(x) for x in version.split(".")]
     for ver_range in _version_range:
         if ver_range[0] <= ver <= ver_range[1]:
             return True
@@ -140,6 +150,7 @@ def judge_version_support(version_list=list):
     :param version_list:
     :return:
     """
+    _version_range.clear()
     for ver in version_list:
         if check_version_format(ver) is False:
             logging.error(f"Parse version error, {ver}")
@@ -160,8 +171,8 @@ def api_func_convert(wrapfunc, **kwargs):
     if wrapfunc is None or callable(wrapfunc) is False:
         raise Exception("Input New Function is None")
     wrapper_func = wrapfunc
-    support_version = kwargs.get('version', '')
-    support_mode = kwargs.get('mode', '')
+    support_version = kwargs.get("version", "")
+    support_mode = kwargs.get("mode", "")
 
     def convert_func(apifunc):
         origin_func = apifunc
@@ -175,7 +186,7 @@ def api_func_convert(wrapfunc, **kwargs):
             graph_func = wrapper_func
         else:
             graph_func = origin_func
-        setattr(wrapper_func, '__OriginCall__', origin_func.__call__)
+        setattr(wrapper_func, "__OriginCall__", origin_func.__call__)
 
         def wrapper(*args, **kwargs):
             if global_npu_ctx() is None:  # NPU disable
@@ -190,7 +201,7 @@ def api_func_convert(wrapfunc, **kwargs):
     return convert_func
 
 
-dropout_convert = functools.partial(api_func_convert, ToolType='ApiConvert')
+dropout_convert = functools.partial(api_func_convert, ToolType="ApiConvert")
 
 
 def npu_convert_api():
