@@ -49,6 +49,10 @@ file(GLOB_RECURSE SOURCES
     ${ADAPTER_ROOT}/tf_adapter/optimizers/*.cc
     ${ADAPTER_ROOT}/tf_adapter/util/*.cc
 )
+foreach (CPP_SOURCE ${SOURCES})
+    get_filename_component(CPP_NAME ${CPP_SOURCE} NAME)
+    set_property(SOURCE ${CPP_SOURCE} PROPERTY COMPILE_DEFINITIONS __FILE__=\"${CPP_NAME}\")
+endforeach (CPP_SOURCE)
 add_library(_tf_adapter SHARED ${SOURCES} ${CMAKE_CURRENT_BINARY_DIR}/ge_plugin_wrap.cxx)
 set_target_properties(_tf_adapter PROPERTIES PREFIX "" LIBRARY_OUTPUT_DIRECTORY ${COMPAT_V1_DST})
 

@@ -16,8 +16,8 @@ file(GLOB_RECURSE SOURCES
     ${CMAKE_CURRENT_LIST_DIR}/../../tf_adapter/ops/*.cc)
 
 foreach (CPP_SOURCE ${SOURCES})
-    file(RELATIVE_PATH RELATIVE_CPP_SOURCE ${CMAKE_CURRENT_SOURCE_DIR} ${CPP_SOURCE})
-    set_property(SOURCE ${CPP_SOURCE} PROPERTY COMPILE_DEFINITIONS __FILE__=\"${RELATIVE_CPP_SOURCE}\")
+    get_filename_component(CPP_NAME ${CPP_SOURCE} NAME)
+    set_property(SOURCE ${CPP_SOURCE} PROPERTY COMPILE_DEFINITIONS __FILE__=\"${CPP_NAME}\")
 endforeach (CPP_SOURCE)
 
 add_library(_npu_ops SHARED ${SOURCES})

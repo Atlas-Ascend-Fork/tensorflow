@@ -22,8 +22,9 @@ if (ENABLE_OPEN_SRC)
     set(CMAKE_CXX_FLAGS "-std=c++11 -O2 -DNDEBUG -Werror -Wno-class-memaccess -Wno-float-equal -Wextra -Wno-unused-parameter -Wno-ignored-qualifiers -Wno-comment -Wno-deprecated-declarations -Wall -fPIC -fstack-protector-all -Wl,-z,relro,-z,now,-z,noexecstack -s -pipe -fno-strict-aliasing -Wdate-time -Wformat=2 -Wno-shadow -Wno-undef -Wunused -Wdelete-non-virtual-dtor -Wnon-virtual-dtor -Wno-overloaded-virtual ${CMAKE_CXX_FLAGS}")
 
     add_definitions(-D_GLIBCXX_USE_CXX11_ABI=0)
+    add_definitions(-Wno-builtin-macro-redefined)
 
-    # build external prjects
+    # build external projects
     if(DEFINED ENV{D_PKG_SERVER})
         set(TF_PKG_SERVER $ENV{D_PKG_SERVER})
         message("Download packages from PKG server")
@@ -78,6 +79,10 @@ if (ENABLE_OPEN_SRC)
         ${CMAKE_CURRENT_LIST_DIR}/tf_adapter/optimizers/*.cc
         ${CMAKE_CURRENT_LIST_DIR}/tf_adapter/util/*.cc
     )
+    foreach (CPP_SOURCE ${SOURCES})
+        get_filename_component(CPP_NAME ${CPP_SOURCE} NAME)
+        set_property(SOURCE ${CPP_SOURCE} PROPERTY COMPILE_DEFINITIONS __FILE__=\"${CPP_NAME}\")
+    endforeach (CPP_SOURCE)
     add_library(_tf_adapter SHARED ${SOURCES} ${CMAKE_BINARY_DIR}/dist/swig/ge_plugin_wrap.cxx)
 
     add_dependencies(_tf_adapter download-acl_compat)
@@ -107,10 +112,7 @@ if (ENABLE_OPEN_SRC)
 else()
     set(BASE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
     set(CMAKE_VERBOSE_MAKEFILE ON)
-
-    # rewrite __FILE__ to avoid absolute path
-    set(CMAKE_C_COMPILE_OBJECT "<CMAKE_C_COMPILER> <DEFINES> -D__FILE__='\"$(notdir $(abspath <SOURCE>))\"' -Wno-builtin-macro-redefined  <INCLUDES> <FLAGS> -o <OBJECT>  -c <SOURCE>")
-    set(CMAKE_CXX_COMPILE_OBJECT "<CMAKE_CXX_COMPILER> <DEFINES>  -D__FILE__='\"$(notdir $(abspath <SOURCE>))\"' -Wno-builtin-macro-redefined  <INCLUDES> <FLAGS> -o <OBJECT>  -c <SOURCE>")
+    add_definitions(-Wno-builtin-macro-redefined)
 
     add_definitions(-DASCEND_CI_LIMITED_PY37)
 
@@ -151,6 +153,10 @@ else()
         ${CMAKE_CURRENT_LIST_DIR}/tf_adapter/optimizers/*.cc
         ${CMAKE_CURRENT_LIST_DIR}/tf_adapter/util/*.cc
     )
+    foreach (CPP_SOURCE ${SOURCES})
+        get_filename_component(CPP_NAME ${CPP_SOURCE} NAME)
+        set_property(SOURCE ${CPP_SOURCE} PROPERTY COMPILE_DEFINITIONS __FILE__=\"${CPP_NAME}\")
+    endforeach (CPP_SOURCE)
     add_library(tf_adapter SHARED
         ${SOURCES}
         ${BASE_DIR}/tf_adapter/util/ge_plugin_wrap.cxx
