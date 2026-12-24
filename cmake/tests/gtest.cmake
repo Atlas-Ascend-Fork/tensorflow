@@ -28,6 +28,7 @@ ExternalProject_Add(gtest_build
                     URL ${REQ_URL}
                     TLS_VERIFY OFF
                     CONFIGURE_COMMAND ${CMAKE_COMMAND}
+                        -G ${CMAKE_GENERATOR}
                         -DCMAKE_CXX_FLAGS=${gtest_CXXFLAGS}
                         -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}/gtest
                         -DBUILD_TESTING=OFF
@@ -37,8 +38,6 @@ ExternalProject_Add(gtest_build
                         -Dgtest_disable_pthreads=ON
                         -DCMAKE_INSTALL_LIBDIR=lib64
                         <SOURCE_DIR>
-                    BUILD_COMMAND $(MAKE)
-                    INSTALL_COMMAND $(MAKE) install
                     EXCLUDE_FROM_ALL TRUE
 )
 

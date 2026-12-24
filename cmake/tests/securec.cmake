@@ -26,6 +26,7 @@ ExternalProject_Add(c_sec_build
                     URL ${REQ_URL}
                     PATCH_COMMAND patch -p1 < ${TFADAPTER_DIR}/tf_adapter/tests/patch/securec/0001-add-securec-cmake-script.patch
                     CONFIGURE_COMMAND ${CMAKE_COMMAND}
+                        -G ${CMAKE_GENERATOR}
                         -DCMAKE_C_COMPILER=${CMAKE_C_COMPILER}
                         -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
                         -DCMAKE_LINKER=${CMAKE_LINKER}
@@ -33,8 +34,6 @@ ExternalProject_Add(c_sec_build
                         -DCMAKE_RANLIB=${CMAKE_RANLIB}
                         -DCMAKE_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}/c_sec
                         <SOURCE_DIR>
-                    BUILD_COMMAND $(MAKE)
-                    INSTALL_COMMAND $(MAKE) install
                     EXCLUDE_FROM_ALL TRUE
 )
 
