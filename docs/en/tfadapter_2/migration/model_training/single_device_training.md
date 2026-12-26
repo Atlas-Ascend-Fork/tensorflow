@@ -1,8 +1,6 @@
 # Training with a Single Device
 
-## Overview
-
-This section details how to run a ported TensorFlow training script on a single device. If model porting is not performed, you can obtain a training script that has been ported and adapted from  [https://gitee.com/ascend/modelzoo](https://gitee.com/ascend/modelzoo)  to experience the training process.
+This section describes how to run a ported TensorFlow training script on a single device.
 
 > [!CAUTION]NOTICE
 > Each device corresponds to a training process. It is not supported to run multiple training processes on a single device.

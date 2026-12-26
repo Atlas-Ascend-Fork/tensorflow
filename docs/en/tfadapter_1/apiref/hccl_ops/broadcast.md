@@ -16,11 +16,21 @@ def broadcast(tensor, root_rank, fusion=2,fusion_id=0, group="hccl_world_group")
 
 | Parameter | Input/Output | Description |
 | --- | --- | --- |
-| tensor | Input | TensorFlow tensor type, which is a list.<br>For the Ascend 950PR&950DT products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float8-e5m2, float8-e4m3, float8-e8m0, hifloat8, float16, float32, float64, and bfp16.<br>For the Atlas A3 products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.<br>For the Atlas A2 products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.<br>For the Atlas training products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, and float64.<br>For the Atlas 300I Duo inference card, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, and float64. |
+| tensor | Input | TensorFlow tensor type, which is a list. The supported data types vary by product. For details, see [Data Type Description](#data-type-description). |
 | root_rank | Input | Int type.<br>Root rank ID in the group. |
 | group | Input | A string containing a maximum of 128 bytes, including the end character.<br>Group name, which can be a user-defined value or hccl_world_group. |
 | fusion | Input | Int type.<br>Broadcast operator fusion flag. The value can be one of the following:<br><br>  - 0: The Broadcast operator is not fused with other Broadcast operators during network compilation.<br>  - 2: Broadcast operators with the same fusion_id are fused during network compilation. |
 | fusion_id | Input | Int type.<br>Broadcast operator fusion ID.<br>When fusion is set to 2, Broadcast operators with the same fusion_id are fused during network compilation. |
+
+### Data Type Description
+
+<!-- npu="960" id1 -->
+- For the Ascend 960DT products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.
+<!-- end id1 -->
+- For the Ascend 950PR&950DT products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.
+- For the Atlas A3 products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.
+- For the Atlas A2 products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.
+- For the Atlas training products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, and float64.
 
 ## Returns
 

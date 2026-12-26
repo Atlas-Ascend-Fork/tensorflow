@@ -2,7 +2,7 @@
 
 ## Overview
 
-If the accuracy problem does not happen in the steps above, dump the compute result of each operator during the training process and compare the dump data with that of each benchmark operator \(such as the TensorFlow equivalents\) to quickly spot the faulty operators. The major steps are described as follows.
+If the accuracy problem does not happen in the steps above, dump the compute result of each operator during the training process and compare the dump data with that of each benchmark operator (such as the TensorFlow equivalents) to quickly spot the faulty operators. The major steps are described as follows.
 
 ![](../figures/network_data_compare.png)
 

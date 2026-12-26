@@ -53,11 +53,7 @@ npu.global_options().memory_config.variable_use_1g_huge_page=1
 ```
 
 > [!NOTE]NOTE:
-> This parameter is supported only on the following products:
->
-> - Ascend 950PR&950DT products
-> - Atlas A3 products
-> - Atlas A2 products
+> This parameter is not supported on the Atlas training products.
 
 ## external_weight
 
@@ -109,10 +105,7 @@ Whether to enable the batch memory copy function when input data is transferred 
 
 NOTE:
 
-- This parameter is supported only on the following products:
-  - Ascend 950PR&950DT products
-  - Atlas A3 products
-  - Atlas A2 products
+- This parameter is not supported on the Atlas training products.
 - This parameter improves data transfer performance from the host to the device. It applies to scenarios that require frequent data transfer and have low PCIe bandwidth utilization. Enabling the batch copy function using this parameter can improve bandwidth utilization.
 - If the network initially has only one input, the batch copy function does not take effect even if it is enabled.
 - When both the input_fusion_size parameter (for enabling fusion and copy) and the input_batch_cpy parameter (for enabling batch copy) are configured, the threshold for the fusion and copy function may affect the batch copy function.

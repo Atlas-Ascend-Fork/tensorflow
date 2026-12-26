@@ -66,9 +66,7 @@ from hccl.split.api import set_split_strategy_by_size
 set_split_strategy_by_size([60, 20, 20])
 ```
 
-For details about the detailed API description of  **set_split_strategy_by_idx**  and  **set_split_strategy_by_size**, see "API Reference" in  [Huawei Collective Communication Library \(HCCL\)](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/hcclug/hcclug_000001.html).
-
-Call either of the preceding APIs before the Allreduce call \(the collective communication API must be initialized\).
+Call either of the preceding APIs before the Allreduce call \(the collective communication API must be initialized\):
 
 ```python
 import tensorflow as tf

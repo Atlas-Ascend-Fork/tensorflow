@@ -12,10 +12,15 @@
     3. 使能训练迭代循环下沉。
     4. 使用AOE工具进行子图、算子以及梯度切分策略的调优。
 
-        > [!NOTE]说明
-        > Ascend 950PR&950DT系列产品不支持AOE工具。
-
     详细操作请参见[基本调优](basic_tuning.md)。
+
+    注意：
+
+    AOE工具仅支持如下系列产品：
+    - Atlas A3系列产品
+    - Atlas A2系列产品
+    - Atlas训练系列产品
+    - Atlas推理系列产品
 
 2. 再次执行模型训练，并评估训练性能是否达标。
     - 若性能达标 —\> 调优结束。
@@ -36,4 +41,9 @@
 
         Atlas训练系列产品
 
-    - 针对Ascend 950PR&950DT系列产品，若性能不达标，请再次执行[Profiling数据采集与分析](Profile_data_collection_and_analysis.md)。
+    - 针对如下系列产品若性能不达标，请再次执行[Profiling数据采集与分析](Profile_data_collection_and_analysis.md)。
+
+        <!-- npu="960" id1 -->
+      - Ascend 960DT系列产品
+        <!-- end id1 -->
+      - Ascend 950PR&950DT系列产品

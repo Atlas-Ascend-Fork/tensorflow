@@ -2,8 +2,6 @@
 
 This section uses the single-server 8-device networking and ranktable file as an example to describe how to run the sample code in  [Code Example](code_example.md).
 
-## Procedure
-
 1. Prepare the ranktable file.
 
     For details about the configuration examples and parameter description of the ranktable file for different product forms, see  "Reference" \> "Cluster Information Configuration"  in the  _[HCCL User Guide](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/API/hcclug/hcclug_000001.html)_.

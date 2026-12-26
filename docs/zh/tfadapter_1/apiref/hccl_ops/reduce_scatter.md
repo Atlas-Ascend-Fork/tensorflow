@@ -16,12 +16,33 @@ def reduce_scatter(tensor, reduction, rank_size, group="hccl_world_group", fusio
 
 | 参数名 | 输入/输出 | 描述 |
 | --- | --- | --- |
-| tensor | 输入 | TensorFlow的tensor类型。<br>针对Ascend 950PR&950DT系列产品，支持数据类型：int8、int16、int32、int64、uint64、float16、float32、float64、bfp16。针对int64、uint64、float64，当前仅支持节点内通信。<br>针对Atlas A3系列产品，支持数据类型：int8、int16、int32、int64、float16、float32、bfp16。<br>针对Atlas A2系列产品，支持数据类型：int8、int16、int32、int64、float16、float32、bfp16。需要注意，针对int64数据类型，性能会有一定的劣化。<br>针对Atlas训练系列产品，支持数据类型：int8、int32、int64、float16、float32。<br>针对Atlas 300I Duo推理卡，支持数据类型：int8、int16、int32、float16、float32。<br>需要注意tensor的第一个维度的元素个数必须是rank size的整数倍。 |
-| reduction | 输入 | 归约操作类型，String类型。<br>针对Ascend 950PR&950DT系列产品，支持的操作类型为sum、max、min。<br>针对Atlas A3系列产品，支持的操作类型为sum、max、min、prod，当前版本“prod”操作不支持int16、bfp16数据类型。<br>针对Atlas A2系列产品，支持的操作类型为sum、max、min、prod，当前版本“prod”操作不支持int16、bfp16数据类型。<br>针对Atlas 300I Duo推理卡，支持的操作类型为sum、max、min、prod，当前版本“max”、“min”、“prod”操作不支持int16数据类型。 |
+| tensor | 输入 | TensorFlow的tensor类型。不同型号的产品支持的数据类型不同，详细请参见[数据类型说明](#数据类型说明)。<br>需要注意tensor的第一个维度的元素个数必须是rank size的整数倍。 |
+| reduction | 输入 | 归约操作类型，String类型。不同型号的产品支持的归约操作类型不同，详细请参见[归约操作类型说明](#归约操作类型说明)。 |
 | rank_size | 输入 | group内device的数量，int类型。<br>最大值：32768。 |
 | group | 输入 | String类型，最大长度为128字节，含结束符。<br>group名称，可以为用户自定义group或者"hccl_world_group"。 |
 | fusion | 输入 | reducescatter算子融合标识，int类型，支持以下取值：<br><br>  - 0：网络编译时，不会对该算子进行融合，即该reducescatter算子不和其他reducescatter算子融合。<br>  - 2：网络编译时，会对reducescatter算子按照相同的fusion_id进行融合，即“fusion_id”相同的reducescatter算子之间会进行融合。 |
 | fusion_id | 输入 | reducescatter算子的融合id，int类型。<br>当“fusion”取值为“2”时，网络编译时会对相同fusion_id的reducescatter算子进行融合。 |
+
+### 数据类型说明
+
+<!-- npu="960" id1 -->
+- 针对Ascend 960DT系列产品，支持数据类型：int8、int16、int32、int64、uint64、float16、float32、float64、bfp16。
+<!-- end id1 -->
+- 针对Ascend 950PR&950DT系列产品，支持数据类型：int8、int16、int32、int64、uint64、float16、float32、float64、bfp16。
+- 针对Atlas A3系列产品，支持数据类型：int8、int16、int32、int64、float16、float32、bfp16。
+- 针对Atlas A2系列产品，支持数据类型：int8、int16、int32、int64、float16、float32、bfp16。需要注意，针对int64数据类型，性能会有一定的劣化。
+- 针对Atlas训练系列产品，支持数据类型：int8、int32、int64、float16、float32。
+- 针对Atlas 300I Duo推理卡，支持数据类型：int8、int16、int32、float16、float32。
+
+### 归约操作类型说明
+
+<!-- npu="960" id2 -->
+- 针对Ascend 960DT系列产品，支持的操作类型为sum、max、min、prod。其中prod操作不支持int16、bfp16数据类型。prod归约针对float16数据类型性能会有一定劣化。
+<!-- end id2 -->
+- 针对Ascend 950PR&950DT系列产品，支持的操作类型为sum、max、min、prod。其中prod操作不支持int16、bfp16数据类型。prod归约针对float16数据类型性能会有一定劣化。
+- 针对Atlas A3系列产品，支持的操作类型为sum、max、min、prod，当前版本“prod”操作不支持int16、bfp16数据类型。
+- 针对Atlas A2系列产品，支持的操作类型为sum、max、min、prod，当前版本“prod”操作不支持int16、bfp16数据类型。
+- 针对Atlas 300I Duo推理卡，支持的操作类型为sum、max、min、prod，当前版本“max”、“min”、“prod”操作不支持int16数据类型。
 
 ## 返回值
 

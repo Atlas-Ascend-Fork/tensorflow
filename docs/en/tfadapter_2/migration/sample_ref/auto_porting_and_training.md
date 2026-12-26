@@ -8,7 +8,9 @@ The following describes how to use the tool to port a ResNet-50 network.
 
 1. Download a ResNet-50 model from GitHub.
 
-    **git clone -b r2.6.0 <https://github.com/tensorflow/models.git>**
+    ```bash
+    git clone -b r2.6.0 https://github.com/tensorflow/models.git
+    ```
 
     If the source code is downloaded to the  **/root/models**  directory, you can find the downloaded script in the  **/root/models/official/vision/image_classification/resnet/**  directory.
 

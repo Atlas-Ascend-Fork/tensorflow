@@ -63,8 +63,8 @@ class DumpConfig():
   - **atomic_overflow**: detects Atomic Add overflow/underflow. Atomic Add overflow/underflow is detected when data is transferred from the UB to OUT after AI Core computation.
   - **all**: detects overflow/underflow of both AI Core operators and Atomic Add. Defaults to  **all**.
 
-    > [!NOTE]NOTE
-    > For Ascend 950PR&950DT products, Atlas A3 products and Atlas A2 products, only the default value  **all**  can be used.
+  > [!NOTE]NOTE
+  > The  **aicore_overflow**  and  **atomic_overflow**  options are supported only on the Atlas training products and Atlas inference products.
 
 - **dump_data**: input, specifying the type of operator content to be dumped. The options are as follows:
 

@@ -51,7 +51,7 @@ def NetworkRun(modelPath,inputPath,outputPath):
                 print("{}, Inference time: {:.3f} ms".format(file,(t1-t0)*1000))
 ```
 
-## Porting the Inference Script to the NPU
+### Porting the Inference Script to the NPU
 
 1. Import the NPU-related configuration library.
 

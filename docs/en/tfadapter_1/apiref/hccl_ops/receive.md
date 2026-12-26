@@ -15,10 +15,20 @@ def receive(shape, data_type, sr_tag, src_rank, group="hccl_world_group")
 | Parameter | Input/Output | Description |
 | --- | --- | --- |
 | shape | Input | Shape of the received tensor. |
-| data_type | Input | Data type of the received data.<br>For the Ascend 950PR&950DT products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.<br>Atlas A3 products: The supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.<br>Atlas A2 products: The supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.<br>For the Atlas training products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, and float64.<br>Atlas 300I Duo Inference Card: The supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, and float64. |
+| data_type | Input | Data type of the received data. The supported data types vary by product. For details, see [Data Type Description](#data-type-description). |
 | sr_tag | Input | Message tag. The send/recv pairs with the same sr_tag can receive and send data, int type. |
 | src_rank | Input | Source rank of the received data. This rank indicates the rank ID in the group, int type. |
 | group | Input | A string containing a maximum of 128 bytes, including the end character.<br>Group name, which can be a user-defined value or hccl_world_group. |
+
+### Data Type Description
+
+<!-- npu="960" id1 -->
+- For the Ascend 960DT products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.
+<!-- end id1 -->
+- For the Ascend 950PR&950DT products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.
+- For the Atlas A3 products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.
+- For the Atlas A2 products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, float64, and bfp16.
+- For the Atlas training products, the supported data types are int8, uint8, int16, uint16, int32, uint32, int64, uint64, float16, float32, and float64.
 
 ## Returns
 

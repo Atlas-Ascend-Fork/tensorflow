@@ -121,7 +121,7 @@
 
     Displays the information about a dump block and saves the information to a  **.txt**  file.
 
-    **-n**: optional, name of the data file.
+  - **-n**: optional, name of the data file.
 
 - Example:
 

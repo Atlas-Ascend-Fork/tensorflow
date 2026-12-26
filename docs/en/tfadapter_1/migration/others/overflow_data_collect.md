@@ -5,15 +5,20 @@
 For larger networks, a large amount of data will be dumped during operator accuracy analysis. In addition, due to the randomness of the network, it is difficult to locate the operators with accuracy problems by comparing with the benchmark data. In this case, you can choose to enable overflow/underflow data collection. Currently, the following three overflow/underflow detection modes are provided:
 
 - **aicore_overflow**: detects AI Core operator overflow/underflow, that is, detecting whether abnormal extreme values \(such as 65500, 38400, and 51200 in float16\) are output with normal inputs. Once such a fault is detected, analyze the cause of the overflow/underflow and modify the operator implementation based on the network requirements and operator logic.
+
+  This parameter is supported only on the Atlas training products and Atlas inference products.
+
 - **atomic_overflow**: detects Atomic Add overflow/underflow. Atomic Add overflow/underflow is detected when data is transferred from the UB to OUT after AI Core computation.
+
+    This parameter is supported only on the Atlas training products and Atlas inference products.
+
 - **all**: detects overflow/underflow of both AI Core operators and Atomic Add.
 
 Based on the overflow/underflow detection result, locate the faulty operators, dump data of the specific faulty operators, and analyze the dump data to solve the accuracy drop issue.
 
 > [!NOTE]NOTE
 >
-> - For  Ascend 950PR&950DT products,  Atlas A3 products,  Atlas A2 products, the overflow/underflow detection mode can only be  **all**.
-> - If you need to enable overflow/underflow data collection \(disabled by default\), modify the training script as described in this section. A simpler method is provided in  [Floating-Point Exception Detection](../accuracy_debugging/floating-point_exception_detection.md).
+> If you need to enable overflow/underflow data collection \(disabled by default\), modify the training script as described in this section. A simpler method is provided in  [Floating-Point Exception Detection](../accuracy_debugging/floating-point_exception_detection.md).
 
 ## Precautions
 

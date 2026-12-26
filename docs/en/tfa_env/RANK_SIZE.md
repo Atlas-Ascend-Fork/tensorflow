@@ -16,6 +16,10 @@ None
 
 ## Applicability
 
+<!-- npu="960" id1 -->
+Ascend 960DT products
+<!-- end id1 -->
+
 Ascend 950PR&950DT products
 
 Atlas A3 products

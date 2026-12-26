@@ -91,6 +91,14 @@ Before model porting to the  AI processor, prepare a training model developed on
     - If no  **failed_report.txt**  file is generated, you can proceed with training the migrated model directly on  AI processors. In case the training fails, carefully analyze the migration report and make necessary modifications to the training script. If the issue persists, please raise an issue in this source code repository..
     - If a  **failed_report.txt**  file is generated, modify the training script based on the error message and perform the training.
 
+## Migration Report Description
+
+- success_report.txt: records all modifications made by the tool to the script.
+- failed_report.txt: records error information generated during porting and unsupported APIs.
+- api_analysis_report.xlsx: API support analysis report. You can modify the training script based on the suggestions.
+- need_migration_doc.txt: APIs that need to be manually ported.
+- api_brief_report.txt: summarizes the API support statistics of the script.
+
 ## \(Optional\) Follow-up Procedure
 
 The Ascend platform provides functions such as function debugging and performance/accuracy tuning. After automated porting, you can enable related functions by configuring the following sessions.

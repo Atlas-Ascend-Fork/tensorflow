@@ -11,8 +11,10 @@ If the performance of the network ported to the  Ascend AI Processor  for traini
     2. Replace the GELU activation function.
     3. Use the AOE tool to tune subgraphs, operators, and gradient segmentation policies.
 
-        > [!CAUTION]NOTICE
-        > Ascend 950PR&950DT products do not support the AOE tool.
+        The AOE tool is supported only on the following products:
+        - Atlas A3 products
+        - Atlas A2 products
+        - Atlas training products
 
     For details, see  [Basic Tuning](basic_tuning.md).
 
@@ -35,4 +37,8 @@ If the performance of the network ported to the  Ascend AI Processor  for traini
 
         Atlas training products
 
-    - If the performance is not satisfactory for the  Ascend 950PR&950DT products, execute operations in  [Profile Data Collection and Analysis](profile_data_collection_and_analysis.md)  again.
+    - If the performance is not satisfactory for the following products, execute operations in  [Profile Data Collection and Analysis](profile_data_collection_and_analysis.md) again.
+        <!-- npu="960" id1 -->
+      - Ascend 960DT products
+        <!-- end id1 -->
+      - Ascend 950PR&950DT products

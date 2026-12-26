@@ -22,6 +22,10 @@ export ASCEND_DEVICE_ID=0
 
 ## 支持的型号
 
+<!-- npu="960" id1 -->
+Ascend 960DT系列产品
+<!-- end id1 -->
+
 Ascend 950PR&950DT系列产品
 
 Atlas A3系列产品

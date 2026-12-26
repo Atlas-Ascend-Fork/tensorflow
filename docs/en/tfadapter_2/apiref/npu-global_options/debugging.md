@@ -98,14 +98,14 @@ If the compilation failure is caused by large operator kernel files, the followi
 message:link error ld.lld: error: InputSection too large for range extension thunk ./kernel_meta_xxxxx.o:(xxxx)
 ```
 
-- The CCEC options ccec_O0 and oom cannot be enabled at the same time. Otherwise, an AI Core error is reported. The following is an example of the error message:
+The CCEC options ccec_O0 and oom cannot be enabled at the same time. Otherwise, an AI Core error is reported. The following is an example of the error message:
 
 ```text
 ...there is an aivec error exception, core id is 49, error code = 0x4 ...
 ```
 
 - If this parameter is set to dump_cce or dump_loc, you can use debug_dir to specify the path for storing debugging-related process files.
-- When the build options oom, dump_cce, and dump_loc are configured, if the model contains the following MC2 operators, the *.o, *.json, and *.cce files of the operators are not generated in the operator build folder kernel_meta.
+- When the build options oom, dump_cce, and dump_loc are configured, if the model contains the following MC2 operators, the `*.o`, `*.json`, and `*.cce` files of the operators are not generated in the operator build folder kernel_meta.
 
   ```text
   MatMulAllReduce
@@ -169,20 +169,21 @@ The fusion_result.json file records the fusion patterns used during graph compil
 
 - session_and_graph_id_xx_xx: thread and graph ID of the fusion result.
 - graph_fusion: graph fusion.
-- ub_fusion: UB fusion. The Ascend 950PR&950DT products do not support UB fusion, and therefore this information is not generated.
-
-  **The Ascend 950PR&950DT products do not support UB fusion and therefore does not generate this information**.
-
+- ub_fusion: UB fusion
 - match_times: number of times that the fusion pattern is matched during graph build.
 - effect_times: actual number of times that the fusion takes effect.
-- repository_hit_times: number of times that the UB fusion repository is hit. The Ascend 950PR&950DT products do not support UB fusion, and therefore this information is not generated.
+- repository_hit_times: number of times that the UB fusion repository is hit
 
-  **The Ascend 950PR&950DT products do not support UB fusion and therefore does not generate this information**.
+UB fusion is supported only on the following products. The ub_fusion and repository_hit_times information is not generated on products that do not support UB fusion.
 
-NOTE:
+- Atlas A3 products
+- Atlas A2 products
+- Atlas training products
 
-- If ASCEND_WORK_PATH is not configured in the environment, the operator fusion result is saved to the fusion_result.json file in the current execution directory. If ASCEND_WORK_PATH is configured, the operator fusion result is saved to the $ASCEND_WORK_PATH/FE/${Process ID}/fusion_result.json file. For details about environment variables, see [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/maintenref/envvar/envref_07_0001.html).
-- The fusion patterns disabled by fusion_switch_file are not displayed in fusion_result.json.
+> [!NOTE]NOTE
+>
+>- If ASCEND_WORK_PATH is not configured in the environment, the operator fusion result is saved to the fusion_result.json file in the current execution directory. If ASCEND_WORK_PATH is configured, the operator fusion result is saved to the $ASCEND_WORK_PATH/FE/${Process ID}/fusion_result.json file.
+>- The fusion patterns disabled by fusion_switch_file are not displayed in fusion_result.json.
 
 Example:
 

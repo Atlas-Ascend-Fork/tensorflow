@@ -134,4 +134,8 @@
     > [!NOTE]说明
     > 具体融合规则说明请参考《[图融合和UB融合规则参考](https://hiascend.com/document/redirect/CannCommunitygraphubfusionref)》。
     >
-    > 针对Ascend 950PR&950DT系列产品，不支持UB融合。
+    > UB融合仅支持如下系列产品：
+    > - Atlas A3系列产品
+    > - Atlas A2系列产品
+    > - Atlas训练系列产品
+    > - Atlas推理系列产品

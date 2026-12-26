@@ -6,6 +6,9 @@ Synchronization timeout for inter-device task execution, in seconds.
 
 You can set the timeout interval if the default value does not meet your requirement (for example, when a communication failure occurs).
 
+  <!-- npu="960" id1 -->
+- For the Ascend 960DT products, the value range is [0, 2147483647], in seconds. The default value is 1836. The value 0 indicates that the session never times out.
+  <!-- end id1 -->
 - For the Ascend 950PR&950DT products, the value range is [0, 2147483647], in seconds. The default value is 1836. The value 0 indicates that the session never times out.
 - For the Atlas A3 products, the value range is [0, 2147483647], in seconds. The default value is 1836. The value 0 indicates that the session never times out.
 - For the Atlas A2 products, the value range is [0, 2147483647], in seconds. The default value is 1836. The value 0 indicates that the session never times out.

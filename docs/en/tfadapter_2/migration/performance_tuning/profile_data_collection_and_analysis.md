@@ -56,7 +56,7 @@ In the preceding command:
 
 - For details about profiling configuration, see  [Profiling](../../apiref/npu-global_options/Profiling.md).
 
-## Using Environment Variables
+### Using Environment Variables
 
 In addition to collecting profile data by modifying the training script, you can modify the corresponding environment variable in the startup script to enable profile data collection.
 
@@ -141,7 +141,7 @@ The following describes how to use the  **compat.v1**  module to call the Profil
     - The Profiler class cannot be used together with the configuration items  **enable_profiling**  and  **profiling_config**  in  ["global_options \> Profiling"](../../apiref/npu-global_options/Profiling.md), and the environment variables  **PROFILING_MODE**  and  **PROFILING_OPTIONS**.
     - The  **Profiler**  class does not support multi-thread calling.
 
-# Parsing and Exporting Profile Data
+## Parsing and Exporting Profile Data
 
 The following uses the msprof command line as an example to describe how to parse and export profile data:
 
@@ -167,7 +167,7 @@ The following uses the msprof command line as an example to describe how to pars
     ./msprof --export=on --output=/home/test/profiling_output
     ```
 
-# Analyzing Profile Data
+## Analyzing Profile Data
 
 Developers can identify performance bottlenecks by analyzing the timeline and summary files obtained by parsing the profile data with the Profiling tool.
 

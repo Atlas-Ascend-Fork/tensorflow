@@ -70,13 +70,7 @@ nodename4=support_out_of_bound_index
 - high_performance: high performance.
 - enable_float_32_execution: The FP32 data type is used for internal processing of operators. In this scenario, the FP32 data type is not automatically converted to the HF32 data type. If you are using the HF32 data type for computation and find that the accuracy drop exceeds your expectation, you can enable this configuration to specify the use of FP32 for internal computation of certain operators in order to maintain accuracy.
 
-  This option is supported only by the following products:
-
-  Ascend 950PR&950DT products
-
-  Atlas A3 products
-
-  Atlas A2 products
+  **This option is not supported on the Atlas training products or Atlas inference products.**
 
 - enable_hi_float_32_execution: The HF32 data type is used for internal processing of operators. After this configuration is enabled, the FP32 data type is automatically converted to the HF32 data type. This configuration can reduce the space occupied by data and improve performance. This configuration is not supported in the current version.
 - support_out_of_bound_index: The out-of-bounds verification is performed on the indices of the gather, scatter, and segment operators. The verification deteriorates the operator execution performance.

@@ -20,6 +20,10 @@ export NPU_DUMP_GRAPH=1
 
 ## Applicability
 
+<!-- npu="960" id1 -->
+Ascend 960DT products
+<!-- end id1 -->
+
 Ascend 950PR&950DT products
 
 Atlas A3 products

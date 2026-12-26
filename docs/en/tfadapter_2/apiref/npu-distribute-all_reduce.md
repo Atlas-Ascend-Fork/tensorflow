@@ -4,6 +4,8 @@
 
 Performs aggregation operation between workers in distributed NPU training.
 
+This API can be used together with the Python-language communicator management APIs provided by HCCL. For details about the HCCL Python APIs, see "API > Communicator Management > Python APIs" in [Huawei Collective Communication Library \(HCCL\)](https://hiascend.com/en/document/redirect/CannCommunityHcclUg).
+
 ## Prototype
 
 ```python

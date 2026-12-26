@@ -49,6 +49,9 @@ class MemoryConfig():
     > [!NOTE]说明
     >此参数仅支持以下产品：
     >
+    > <!-- npu="960" id1 -->
+    >- Ascend 960DT系列产品
+    > <!-- end id1 -->
     >- Ascend 950PR&950DT系列产品
     >- Atlas A3系列产品
     >- Atlas A2系列产品

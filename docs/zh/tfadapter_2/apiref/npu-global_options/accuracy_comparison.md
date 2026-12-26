@@ -115,11 +115,14 @@ npu.global_options().dump_config.enable_dump_debug=True
 溢出检测模式，取值如下：
 
 - aicore_overflow：AI Core算子溢出检测，检测在算子输入数据正常的情下，输出是否不正常的极大值（如float16下65500,38400,51200这些值）。一检测出这类问题，需要根据网络实际需求和算子逻辑来分析溢出原因并修改算子现。
-- atomic_overflow：Atomic Add溢出检测模式，在AI Core计算完，由UB运到OUT时，产生的Atomic Add溢出问题。
-- all：同时进行AI Core算子溢出检测和Atomic Add溢出检测。默认值“all”。
 
-  > [!NOTE]说明
-  > 针对Ascend 950PR&950DT系列产品，Atlas A3系列产品，Atlas A2系列产品，仅支持配置为默认值“all”。
+  该参数仅支持Atlas训练系列产品。
+
+- atomic_overflow：Atomic Add溢出检测模式，在AI Core计算完，由UB运到OUT时，产生的Atomic Add溢出问题。
+
+  该参数仅支持Atlas训练系列产品。
+
+- all：同时进行AI Core算子溢出检测和Atomic Add溢出检测。默认值“all”。
 
 配置示例：
 
@@ -135,7 +138,11 @@ npu.global_options().dump_config.dump_debug_mode="aicore_overflow"
 
 系统内置了一些图融合和UB融合规则，均为默认开启，可以根据需要关闭指定的融合规则，当前可以关闭的融合规则请参见《[图融合和UB融合规则参考](https://hiascend.com/document/redirect/CannCommunitygraphubfusionref)》。
 
-**注意：Ascend 950PR&950DT系列产品不支持UB融合。**
+UB融合仅支持如下系列产品：
+
+- Atlas A3系列产品
+- Atlas A2系列产品
+- Atlas训练系列产品
 
 配置示例：
 

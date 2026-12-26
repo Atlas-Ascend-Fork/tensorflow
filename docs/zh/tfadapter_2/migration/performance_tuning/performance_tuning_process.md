@@ -10,8 +10,10 @@
     2. 替换GELU激活函数。
     3. 使用AOE工具进行子图、算子以及梯度切分策略的调优。
 
-        > [!CAUTION]注意
-        > Ascend 950PR&950DT系列产品不支持AOE工具。
+        AOE工具仅支持如下系列产品：
+        - Atlas A3系列产品
+        - Atlas A2系列产品
+        - Atlas训练系列产品
 
     详细操作请参见[基本调优](basic_tuning.md)。
 
@@ -34,4 +36,8 @@
 
         Atlas训练系列产品
 
-    - 针对Ascend 950PR&950DT系列产品，若性能不达标，请再次执行[Profiling数据采集与分析](profile_data_collection_and_analysis.md)。
+    - 针对如下产品若性能不达标，请再次执行[Profiling数据采集与分析](profile_data_collection_and_analysis.md)。
+        <!-- npu="960" id1 -->
+      - Ascend 960DT系列产品
+        <!-- end id1 -->
+      - Ascend 950PR&950DT系列产品

@@ -50,6 +50,10 @@ custom_op.parameter_map["dynamic_dims"].s = tf.compat.as_bytes("20,20,1,1;40,40,
 - Atlas推理系列产品
 - Atlas训练系列产品
 
+<!-- npu="960" id1 -->
+针对Ascend 960DT系列产品，档位数取值范围为\(1, 256\]，即必须设置至少2个档位，最多支持256档配置。
+
+<!-- end id1 -->
 针对Ascend 950PR&950DT系列产品，档位数取值范围为\(1, 256\]，即必须设置至少2个档位，最多支持256档配置。
 
 ## dynamic_node_type

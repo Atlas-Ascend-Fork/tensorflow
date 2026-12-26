@@ -116,11 +116,14 @@ npu.global_options().dump_config.enable_dump_debug=True
 Overflow/Underflow detection mode. The values are as follows:
 
 - aicore_overflow: detects AI Core operator overflow/underflow, that is, detecting whether abnormal extreme values (such as 65500, 38400, and 51200 in float16) are output with normal inputs. Once such a fault is detected, analyze the cause of the overflow/underflow and modify the operator implementation based on the network requirements and operator logic.
-- atomic_overflow: detects Atomic Add overflow/underflow. Atomic Add overflow/underflow is detected when data is transferred from the UB to OUT after AI Core computation.
-- all: detects overflow/underflow of both AI Core operators and Atomic Add. The default value is all.
 
-  > [!NOTE]NOTE
-  > For the Ascend 950PR&950DT products, Atlas A3 products, and Atlas A2 products, only the default value all can be used.
+  This parameter is supported only on the Atlas training products.
+
+- atomic_overflow: detects Atomic Add overflow/underflow. Atomic Add overflow/underflow is detected when data is transferred from the UB to OUT after AI Core computation.
+
+  This parameter is supported only on the Atlas training products.
+
+- all: detects overflow/underflow of both AI Core operators and Atomic Add. The default value is all.
 
 Example:
 
@@ -136,7 +139,11 @@ The value can contain letters, digits, underscores (_), hyphens (-), and periods
 
 The built-in graph fusion and UB fusion patterns are enabled by default. You can disable selected fusion patterns in the configuration file as needed. For details about fusion patterns that can be disabled, see [Graph Fusion and UB Fusion Patterns](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/maintenref/graphubfusionref/atlasrr_30_0003.html).
 
-Note: UB fusion is not supported for the Ascend 950PR&950DT products.
+UB fusion is supported only on the following products:
+
+- Atlas A3 products
+- Atlas A2 products
+- Atlas training products
 
 Example:
 

@@ -58,7 +58,7 @@
   - [Calling C++ APIs of TensorFlow to Execute Methods on NPUs](./common_operation/call_cpp_apis_of_tf.md)
   - [Installing Protobuf of the Python Version](./common_operation/install_python_protobuf.md)
 
-- [FAQ](./faq/faq.md)
+- [FAQ](./faq/FAQ.md)
   - [Script Execution Failure After the Horovod Script Is Migrated Using a Tool in compat.v1 Mode](./faq/hvrovod-compat-v1-migration-failed.md)
   - [What Do I Do If Operator ReduceSum Has Poor Performance on a Network?](./faq/networktest_reducesum_low_performance.md)
   - [An Error Is Reported When import tensorflow Is Executed After TensorFlow 2.6.5 Is Installed](./faq/tensorFlow-2-6-5_import_error.md)

@@ -6,7 +6,7 @@ TensorFlow Adapter For Huawei Ascend (TF Adapter) is a TensorFlow framework adap
 
 Install the TF Adapter plugin and add a few configuration options to your existing TensorFlow scripts to accelerate your training tasks on Ascend AI processors.
 
-![tfadapter](docs/zh/figures/tfadapter_overview.png)
+![tfadapter](docs/en/figures/tfadapter_overview.png)
 
 > [!NOTE]
 > TensorFlow is a trademark of Google.

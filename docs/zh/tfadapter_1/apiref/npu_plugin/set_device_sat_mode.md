@@ -7,6 +7,10 @@
 - 饱和模式：计算出现溢出时，计算结果会饱和为浮点数极值（+-MAX）。
 - INF/NaN模式：遵循IEEE 754标准，根据定义输出INF/NaN的计算结果。
 
+<!-- npu="960" id1 -->
+针对Ascend 960DT系列产品，支持两种溢出模式：饱和模式与INF/NaN模式，请保持默认值INF/NaN模式。饱和模式仅用于兼容旧版本，后续不再演进，且此模式下计算精度可能存在误差。
+<!-- end id1 -->
+
 针对Ascend 950PR&950DT系列产品，支持两种溢出模式：饱和模式与INF/NaN模式，请保持默认值INF/NaN模式。饱和模式仅用于兼容旧版本，后续不再演进，且此模式下计算精度可能存在误差。
 
 针对Atlas A3系列产品，支持两种溢出模式：饱和模式与INF/NaN模式，请保持默认值INF/NaN模式。饱和模式仅用于兼容旧版本，后续不再演进，且此模式下计算精度可能存在误差。
@@ -25,7 +29,15 @@ def set_device_sat_mode(mode)
 
 | 参数名 | 输入/输出 | 描述 |
 | --- | --- | --- |
-| mode | 输入 | 设置的溢出模式。<br><br>  - 0：饱和模式。<br>  - 1：INF/NaN模式。<br><br>针对Ascend 950PR&950DT系列产品，请保持默认值“1”。<br>针对Atlas A3系列产品，请保持默认值“1”。<br>针对Atlas A2系列产品，请保持默认值“1”。<br>针对Atlas训练系列产品，默认值“0”，且仅支持配置为“0”。 |
+| mode | 输入 | 设置的溢出模式。<br><br>  - 0：饱和模式。<br>  - 1：INF/NaN模式。 |
+
+  <!-- npu="960" id2 -->
+- 针对Ascend 960DT系列产品，请保持默认值“1”。
+  <!-- end id2 -->
+- 针对Ascend 950PR&950DT系列产品，请保持默认值“1”。
+- 针对Atlas A3系列产品，请保持默认值“1”。
+- 针对Atlas A2系列产品，请保持默认值“1”。
+- 针对Atlas训练系列产品，默认值“0”，且仅支持配置为“0”。
 
 ## 返回值
 
@@ -37,8 +49,6 @@ def set_device_sat_mode(mode)
 
 ## 调用示例
 
-以下示例仅针对Ascend 950PR&950DT系列产品，Atlas A3系列产品，Atlas A2系列产品，其他型号处理器，开发者无需显式调用此接口。
-
 ```python
 import tensorflow as tf
 from npu_bridge.npu_init import *
@@ -48,3 +58,5 @@ from npu_bridge.npu_init import *
 npu_plugin.set_device_sat_mode(1)
 sess.run(xxx)
 ```
+
+注意：针对Atlas训练系列产品，开发者无需显示调用此接口。

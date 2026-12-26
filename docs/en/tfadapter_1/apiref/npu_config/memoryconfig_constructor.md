@@ -50,6 +50,9 @@ class MemoryConfig():
     > [!NOTE]NOTE
     >This parameter is supported only on the following products:
     >
+    > <!-- npu="960" id1 -->
+    >- Ascend 960DT products
+    > <!-- end id1 -->
     >- Ascend 950PR&950DT products
     >- Atlas A3 products
     >- Atlas A2 products

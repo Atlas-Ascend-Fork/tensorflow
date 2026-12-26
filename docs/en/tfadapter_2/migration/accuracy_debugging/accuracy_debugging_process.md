@@ -25,7 +25,7 @@ The possible causes of accuracy issues are as follows:
 
 The following flowchart summarizes the workflow for accuracy tuning with the possible causes highlighted.
 
-![](../figures/accuracy_tuning_workflow.png)
+![](../figures/precision_follow.png)
 
 The following table describes the accuracy debugging process.
 

@@ -4,10 +4,8 @@
 
 Constructor of the  **NPULossScaleOptimizer**  class, which is used to enable loss scaling in mixed precision training when the overflow/underflow mode of floating-point computation is saturation mode. Loss scaling solves the underflow problem caused by the small float16 representation range. The  **NPULossScaleOptimizer**  class inherits the  **LossScaleOptimizer**  class and can call native APIs of the base class.
 
-- For the  Ascend 950PR&950DT products, the overflow/underflow mode of floating-point computation can be saturation or Inf/NaN. Retain the default Inf/NaN mode. The saturation mode is used only for compatibility with earlier versions and will not evolve in the future. In addition, the computing accuracy in this mode may be unreliable.
-- For the  Atlas A3 products, the overflow/underflow mode of floating-point computation can be saturation or Inf/NaN. Retain the default Inf/NaN mode. The saturation mode is used only for compatibility with earlier versions and will not evolve in the future. In addition, the computing accuracy in this mode may be unreliable.
-- For the  Atlas A2 products, the overflow/underflow mode of floating-point computation can be saturation or Inf/NaN. Retain the default Inf/NaN mode. The saturation mode is used only for compatibility with earlier versions and will not evolve in the future. In addition, the computing accuracy in this mode may be unreliable.
-- For the  Atlas training products, the default overflow/underflow mode of floating-point computation is saturation, and only the saturation mode is supported. This means when an overflow/underflow occurs during computation, the computation result is saturated to a floating-point extreme value \(±MAX\).
+- For the  Atlas training products, the default overflow/underflow mode of floating-point computation is saturation, and only the saturation mode is supported. Saturation mode means that when an overflow occurs during computation, the computation result is saturated to a floating-point extreme value \(+-MAX\).
+- For other products, the overflow/underflow mode of floating-point computation can be saturation or Inf/NaN. Retain the default Inf/NaN mode. The saturation mode is used only for compatibility with earlier versions and will not evolve in the future. In addition, the computing accuracy in this mode may be unreliable.
 
 ## Prototype
 

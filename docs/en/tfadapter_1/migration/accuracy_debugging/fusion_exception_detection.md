@@ -47,7 +47,7 @@ The fusion exception detection process is shown in the following figure.
     ```
 
 2. Perform training and check whether the network accuracy improves remarkably.
-    - If yes, the problem is caused by operator fusion. Locate the error fusion patterns and the corresponding operators by referring to  [3](#step3).
+    - If yes, the problem is caused by operator fusion. Locate the error fusion patterns and the corresponding operators by referring to step 3.
     - If no, restore the fusion patterns by commenting out the code for disabling all fusion patterns in  [1](#step1)  and go to  [Network-wide Accuracy Comparison](network_accuracy_comparison.md).
 
 3. Locate the error fusion patterns.<a id="step3"></a>
@@ -134,4 +134,8 @@ The fusion exception detection process is shown in the following figure.
     > [!NOTE]NOTE
     > For details about fusion patterns, see  [Graph Fusion and UB Fusion Patterns](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/maintenref/graphubfusionref/atlasrr_30_0003.html).
     >
-    > UB fusion is not supported for the  Ascend 950PR&950DT products.
+    > UB fusion is supported only on the following products:
+    > - Atlas A3 products
+    > - Atlas A2 products
+    > - Atlas training products
+    > - Atlas inference products

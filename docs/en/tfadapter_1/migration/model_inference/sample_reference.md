@@ -225,7 +225,7 @@ The following uses the ResNet-50 model as an example to describe how to perform 
 
 1. Download a pre-trained model.
 
-    1. Click  [resnet50_for_TensorFlow](https://obs-9be7.obs.cn-east-2.myhuaweicloud.com/models/resnet50_imagenet_dynamic_hw-python/resnet50_tensorflow_1.7.pb)  to download the trained original model file  **resnet50_tensorflow_1.7.pb**.
+    1. In the [resnet50_for_TensorFlow](https://gitee.com/ascend/ModelZoo-TensorFlow/tree/master/TensorFlow/contrib/cv/resnet50_for_TensorFlow) path of ModelZoo-TensorFlow in the Ascend Gitee repository, download the trained original model file  **resnet50_tensorflow_1.7.pb**  by referring to the README.
     2. Prepare the sample dataset ImageNet2012. Download it from the ImageNet official website at  [https://www.image-net.org/](https://www.image-net.org/).
 
     > [!NOTE]NOTE

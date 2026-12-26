@@ -74,17 +74,17 @@ The value of this option is a string with three fields separated by vertical bar
 
 Example:
 
-Acceleration triggered by step:
+- Acceleration triggered by step:
 
-```python
-custom_op.parameter_map["experimental_accelerate_train_mode"].s = tf.compat.as_bytes("fast|step|0.9")
-```
+  ```python
+  custom_op.parameter_map["experimental_accelerate_train_mode"].s = tf.compat.as_bytes("fast|step|0.9")
+  ```
 
-Acceleration triggered by loss:
+- Acceleration triggered by loss:
 
-```python
-custom_op.parameter_map["experimental_accelerate_train_mode"].s = tf.compat.as_bytes("fast|loss|1.05")
-```
+  ```python
+  custom_op.parameter_map["experimental_accelerate_train_mode"].s = tf.compat.as_bytes("fast|loss|1.05")
+  ```
 
 NOTE:
 
@@ -138,7 +138,8 @@ This option applies to static and dynamic shape graph scenarios. You can enable 
 > [!NOTE]NOTE
 >
 > - This option is used only for recommendation networks.
-> - To use this function in dynamic shape multi-stream mode, you need to first enable dynamic shape multi-stream by setting the environment variable ENABLE_DYNAMIC_SHAPE_MULTI_STREAM, and then configure this option. For details about environment variables, see [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/maintenref/envvar/envref_07_0001.html).
+> - To use this function in dynamic shape multi-stream mode, you need to first enable dynamic shape multi-stream by setting the environment variable ENABLE_DYNAMIC_SHAPE_MULTI_STREAM, and then configure this option.
+> For details about environment variables, see [Environment Variables](https://www.hiascend.com/document/detail/en/CANNCommunityEdition/latest/maintenref/envvar/envref_07_0001.html).
 
 Example:
 

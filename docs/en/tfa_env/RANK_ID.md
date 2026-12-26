@@ -16,6 +16,10 @@ The value of this environment variable must be the same as that of the  **rank_i
 
 ## Applicability
 
+<!-- npu="960" id1 -->
+Ascend 960DT products
+<!-- end id1 -->
+
 Ascend 950PR&950DT products
 
 Atlas A3 products

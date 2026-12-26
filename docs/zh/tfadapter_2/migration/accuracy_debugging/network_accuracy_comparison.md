@@ -211,8 +211,8 @@
 1. 根据算子类型，可以判断该算子是否为用户自定义算子：
     - 对于自定义算子，一般由用户自行分析算子的实现逻辑是否与标杆一致，可以根据[ni \(-n\) \[op_name\] -g \[graph\] -a \[attr\] -s \[save subgraph depth\]](precision_tool_command_ref.md#ni--n-op_name--g-graph--a-attr--s-save-subgraph-depth)命令提供的算子参数信息，以及dump数据进行单算子分析。
     - 对于CANN内置算子，如果算子输入或输出类型为float16，则可以切换算子类型至float32计算。用户可以尝试以下两种方法：
-      1.（推荐）方法一：通过[modify_mixlist](../../apiref/npu-global_options/accuracy_tuning.md#modify_mixlist)的修改混合精度模式算子黑白灰名单，调整算子精度模式。
-      1. 方法二：通过[npu.keep_dtype_scope](../../apiref/npu-keep_dtype_scope.md)接口，指定哪些算子保持原有精度。
+      1. （推荐）方法一：通过[modify_mixlist](../../apiref/npu-global_options/accuracy_tuning.md#modify_mixlist)的修改混合精度模式算子黑白灰名单，调整算子精度模式。
+      2. 方法二：通过[npu.keep_dtype_scope](../../apiref/npu-keep_dtype_scope.md)接口，指定哪些算子保持原有精度。
 
         ```python
         import npu_device as npu

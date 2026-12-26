@@ -60,18 +60,27 @@ Operator debug enable.
 - 0: disables operator debug.
 - 1: Enables operator debug. TBE instruction mapping files are generated in the kernel_meta directory under the training script execution path, including operator CCE files (\*.cce), Python-CCE mapping files (\*_loc.json), .o files, and .json files. These files are used for AI Core error analysis with related tools.
 
-  Note: For the Ascend 950PR&950DT products, no TBE instruction mapping files are generated.
+  TBE instruction mapping files are generated only on the following products:
+  - Atlas A3 products
+  - Atlas A2 products
+  - Atlas training products
 
 - 2: Enables operator debug. TBE instruction mapping files are generated in the kernel_meta directory under the training script execution path, including operator CCE files (\*.cce), Python-CCE mapping files (\*_loc.json), .o files, and .json files. The compilation optimization of the CCE compiler is disabled and the CCE compiler debugging function is enabled (by setting the compiler option to -O0-g). These files are used for AI Core error analysis with related tools.
 
-  Note: For the Ascend 950PR&950DT products, no TBE instruction mapping files are generated.
+  TBE instruction mapping files are generated only on the following products:
+  - Atlas A3 products
+  - Atlas A2 products
+  - Atlas training products
 
 - 3: disables operator debug. The operator .o and .json files are retained in the kernel_meta folder in the training script execution directory.
 - 4: disables operator debug. The operator binary (.o) and operator description file (.json) are retained, and a TBE instruction mapping file (.cce) and a UB fusion description file (`{$kernel_name}_compute.json`) are generated in the kernel_meta folder under the training script execution directory.
 
   Note:
 
-  - For the Ascend 950PR&950DT products, neither TBE instruction mapping files nor UB fusion compute description files are generated.
+  - TBE instruction mapping files and UB fusion compute description files are generated only on the following products:
+    - Atlas A3 products
+    - Atlas A2 products
+    - Atlas training products
   - If this option is set to 0 and op_debug_config is configured, the operator compilation directory kernel_meta is still generated in the current execution path during training. The content generated in the directory is subject to op_debug_config.
   - You are advised to set this option to 0 or 3 for training. To locate AI Core errors, set this parameter to 1 or 2, which might compromise the network performance.
   - If this option is set to 2 (the CCE compiler is enabled), it cannot be used together with the oom option in op_debug_config. Otherwise, an AI Core error is reported. The following is an example of the error message:

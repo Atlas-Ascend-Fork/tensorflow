@@ -100,6 +100,10 @@ There are two methods to enable mixed precision training on the GPU:
 
 Note that you should enable only one of the preceding methods to avoid unexpected problems invited by frequent graph modification. In addition, the same method should be used in case of porting to the NPU and the NPU accuracy configuration is as follows:
 
+<!-- npu="960" id1 -->
+For the  Ascend 960DT products, use the  **precision_mode_v2**  parameter. The value is  **origin**.
+<!-- end id1 -->
+
 For the  Ascend 950PR&950DT products, use the  **precision_mode_v2**  parameter. The value is  **origin**.
 
 For the  Atlas A3 products, use the  **precision_mode_v2**  parameter. The value is  **origin**.

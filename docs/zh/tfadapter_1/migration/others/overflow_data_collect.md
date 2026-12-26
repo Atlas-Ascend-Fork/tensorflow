@@ -5,15 +5,20 @@
 网络模型较大的情况下，直接进行算子精度分析时，会导致Dump出的数据非常多，而且网络随机性无法完全固定，很难与标杆数据对比分析到具体哪个算子的精度问题。这种情况下，可以先开启溢出数据采集功能，溢出检测目前有三种检测模式：
 
 - aicore_overflow：AI Core算子溢出检测模式，检测在算子输入数据正常的情况下，计算后的值是否为不正常的极大值（如float16下65500,38400,51200这些值）。一旦检测出这类问题，需要根据网络实际需求和算子逻辑来分析溢出原因并修改算子实现。
+
+  该参数仅支持Atlas训练系列产品与Atlas推理系列产品。
+
 - atomic_overflow：Atomic Add溢出检测模式，在AI Core计算完，由UB搬运到OUT时，产生的Atomic Add溢出问题。
+
+    该参数仅支持Atlas训练系列产品与Atlas推理系列产品。
+
 - all：同时进行AI Core算子溢出检测和Atomic Add溢出检测。
 
 通过溢出检测结果定位到异常算子，然后再通过Data Dump功能针对性地分析该算子对应的dump数据，从而解决对应算子的精度问题。
 
 > [!NOTE]说明
 >
-> - 针对Ascend 950PR&950DT系列产品，Atlas A3系列产品，Atlas A2系列产品，仅支持溢出检测模式“all”。
-> - 默认训练过程中不采集溢出数据，如需采集，请参考本节内容修改训练脚本。也可以参考[浮点异常检测](../accuracy_debugging/floating-point_exception_detection.md)的方法一键式采集和分析。
+> 默认训练过程中不采集溢出数据，如需采集，请参考本节内容修改训练脚本。也可以参考[浮点异常检测](../accuracy_debugging/floating-point_exception_detection.md)的方法一键式采集和分析。
 
 ## 使用注意事项
 

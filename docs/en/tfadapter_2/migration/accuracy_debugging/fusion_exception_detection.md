@@ -6,6 +6,8 @@ At network run time, the system fuses operators according to built-in fusion pat
 
 The fusion exception detection process is shown in the following figure.
 
+![](../figures/convergence_anomaly_detection.png)
+
 ## Prerequisites
 
 1. You have completed  [One-Click Accuracy Analyzer Deployment](accuracy_analyzer_deployment.md).
@@ -62,8 +64,8 @@ The fusion exception detection process is shown in the following figure.
 
         Find the accuracy comparison result in the  **out_dir**  directory.
 
-    4. Locate the fused operator that causes accuracy degradation.
-    5. Based on the operator, match the corresponding computational graph file \(.txt\) and find the corresponding fusion pattern in the file. If you have any difficulty,  click  [here](https://www.hiascend.com/support)  to contact technical support.
+    4. Based on the comparison result, locate the fused operator that causes accuracy degradation.
+    5. Based on the operator, match the corresponding computational graph file \(.txt\) and find the corresponding fusion pattern name in the file. If you have any difficulty, submit an issue in the current source code repository.
 
 4. After the specific fusion pattern is determined, restore all fusion patterns by commenting out the lines for disabling all fusion patterns in  [1](#step1), and then disable only the selected fusion pattern.
 
@@ -88,6 +90,9 @@ The fusion exception detection process is shown in the following figure.
     ```
 
     > [!NOTE]NOTE
-    > For details about fusion patterns, see  [Graph Fusion and UB Fusion Patterns](https://hiascend.com/en/document/redirect/CannCommunitygraphubfusionref).
+    > - For details about fusion patterns, see  [Graph Fusion and UB Fusion Patterns](https://hiascend.com/en/document/redirect/CannCommunitygraphubfusionref).
     >
-    > Note: UB fusion is not supported for the  Ascend 950PR&950DT products.
+    > - UB fusion is supported only on the following products:
+    >   - Atlas A3 products
+    >   - Atlas A2 products
+    >   - Atlas training products

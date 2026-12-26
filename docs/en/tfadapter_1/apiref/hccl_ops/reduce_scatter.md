@@ -16,12 +16,33 @@ def reduce_scatter(tensor, reduction, rank_size, group="hccl_world_group", fusio
 
 | Parameter | Input/Output | Description |
 | --- | --- | --- |
-| tensor | Input | TensorFlow tensor type.<br>Ascend 950PR&950DT products: The supported data types are int8, int16, int32, int64, uint64, float16, float32, float64, and bfp16. Data types int64, uint64, and float64 supports only intra-node communication.<br>Atlas A3 products: The supported data types are int8, int16, int32, int64, float16, float32, and bfp16.<br>Atlas A2 products: The supported data types are int8, int16, int32, int64, float16, float32, and bfp16. Note that the performance will deteriorate for the int64 data type.<br>Atlas training products: The supported data types are int8, int32, int64, float16, and float32.<br>Atlas 300I Duo Inference Card: The supported data types are int8, int16, int32, float16, and float32.<br>Note that the size of the first dimension of a tensor must be an integer multiple of the rank size. |
-| reduction | Input | Reduction operation, string type.<br>Ascend 950PR&950DT products: The supported operation types are sum, max, and min.<br>Atlas A3 products: The supported operation types are sum, max, min, and prod. In the current version, the prod operation does not support the int16 or bfp16 data type.<br>Atlas A2 products: The supported operation types are sum, max, min, and prod. In the current version, the prod operation does not support the int16 or bfp16 data type.<br>Atlas 300I Duo Inference Card: The supported operation types are sum, max, min, and prod. In the current version, the max, min, and prod operations do not support the int16 data type. |
+| tensor | Input | TensorFlow tensor type. The supported data types vary by product. For details, see [Data Type Description](#data-type-description).<br>Note that the size of the first dimension of a tensor must be an integer multiple of the rank size. |
+| reduction | Input | Reduction operation, string type. The supported reduction operation types vary by product. For details, see [Reduction Operation Type Description](#reduction-operation-type-description). |
 | rank_size | Input | Number of devices in a group, int type.<br>Maximum value: 32768. |
 | group | Input | A string containing a maximum of 128 bytes, including the end character.<br>Group name, which can be a user-defined value or hccl_world_group. |
 | fusion | Input | reducescatter operator fusion flag, int type. The value can be one of the following:<br><br>  - 0: The ReduceScatter operator is not fused with other ReduceScatter operators during network compilation.<br>  - 2: ReduceScatter operators with the same fusion_id are fused during network compilation. |
 | fusion_id | Input | reducescatter operator fusion ID, int type.<br>If fusion is set to 2, ReduceScatter operators with the same fusion_id are fused during network compilation. |
+
+### Data Type Description
+
+<!-- npu="960" id1 -->
+- For the Ascend 960DT products, the supported data types are int8, int16, int32, int64, uint64, float16, float32, float64, and bfp16.
+<!-- end id1 -->
+- For the Ascend 950PR&950DT products, the supported data types are int8, int16, int32, int64, uint64, float16, float32, float64, and bfp16.
+- For the Atlas A3 products, the supported data types are int8, int16, int32, int64, float16, float32, and bfp16.
+- For the Atlas A2 products, the supported data types are int8, int16, int32, int64, float16, float32, and bfp16. Note that the performance will deteriorate for the int64 data type.
+- For the Atlas training products, the supported data types are int8, int32, int64, float16, and float32.
+- For the Atlas 300I Duo inference card, the supported data types are int8, int16, int32, float16, and float32.
+
+### Reduction Operation Type Description
+
+<!-- npu="960" id2 -->
+- For the Ascend 960DT products, the supported operation types are sum, max, min, and prod. The prod operation does not support the int16 or bfp16 data type. The performance of the prod operation deteriorates for the float16 data type.
+<!-- end id2 -->
+- For the Ascend 950PR&950DT products, the supported operation types are sum, max, min, and prod. The prod operation does not support the int16 or bfp16 data type. The performance of the prod operation deteriorates for the float16 data type.
+- For the Atlas A3 products, the supported operation types are sum, max, min, and prod. In the current version, the prod operation does not support the int16 or bfp16 data type.
+- For the Atlas A2 products, the supported operation types are sum, max, min, and prod. In the current version, the prod operation does not support the int16 or bfp16 data type.
+- For the Atlas 300I Duo inference card, the supported operation types are sum, max, min, and prod. The max, min, and prod operations do not support the int16 data type.
 
 ## Returns
 

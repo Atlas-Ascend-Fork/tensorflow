@@ -50,6 +50,10 @@ For the following products, the profile range is (1,100]. That is, at least two 
 - Atlas inference products
 - Atlas training products
 
+<!-- npu="960" id1 -->
+For the Ascend 960DT products, the profile range is (1,256]. That is, at least two profiles must be set, and a maximum of 256 profiles are supported.
+
+<!-- end id1 -->
 For the Ascend 950PR&950DT products, the profile range is (1,256]. That is, at least two profiles must be set, and a maximum of 256 profiles are supported.
 
 ## dynamic_node_type

@@ -63,8 +63,8 @@ class DumpConfig():
   - atomic_overflow：Atomic Add溢出检测模式，在AI Core计算完，由UB搬运到OUT时，产生的Atomic Add溢出问题。
   - all：同时进行AI Core算子溢出检测和Atomic Add溢出检测。默认值为“all”。
 
-    > [!NOTE]说明
-    > 针对Ascend 950PR&950DT系列产品，Atlas A3系列产品，Atlas A2系列产品，仅支持配置为默认值“all”。
+  > [!NOTE]说明
+  > 其中“aicore_overflow”与“atomic_overflow”选项仅支持Atlas训练系列产品与Atlas推理系列产品。
 
 - **dump_data**：输入，指定算子dump内容类型，取值：
 

@@ -8,6 +8,8 @@ However, step-particular overflow or underflow is expected. Generally, with loss
 
 The overflow/underflow detection process is shown in the following figure.
 
+![](../figures/overflow_data_detection.png "overflow data detection flow")
+
 ## Prerequisites
 
 1. You have completed  [Pre-tuning Check](pre-tuning_check.md).
