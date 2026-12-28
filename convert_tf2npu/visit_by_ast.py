@@ -88,7 +88,9 @@ class VisitUnsupportedImport(ast.NodeVisitor):
 
     def visit_ImportFrom(self, node):
         """Visit importfrom node"""
-        if node.module is not None:
+        if node.level > 0 or node.module is None:
+            self.modules = []
+        else:
             self.modules = node.module.split(".")
         for value in node.names:
             if isinstance(value, ast.alias):
