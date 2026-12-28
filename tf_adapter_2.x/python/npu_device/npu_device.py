@@ -445,4 +445,4 @@ def npu_run_context(options=None):
         yield
     finally:
         _npu_device_backends.CleanRunContextOptions()
-        _thread_local.npu_run_context = None
+        _thread_local.npu_run_options = None
