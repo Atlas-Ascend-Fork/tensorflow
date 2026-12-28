@@ -123,7 +123,8 @@ def npu_resource_init(
     util.check_bool_type(hcom_multi_mode, "hcom_multi_mode")
     hcom_multi_mode = util.convert_bool_to_int(hcom_multi_mode)
     init["ge.hcomMultiMode"] = str(hcom_multi_mode)
-    init["ge.aoe_config_file"] = str(aoe_config_file)
+    if aoe_config_file is not None:
+        init["ge.aoe_config_file"] = str(aoe_config_file)
     if export_compile_stat is not None:
         init["ge.exportCompileStat"] = str(export_compile_stat)
     if aicore_num is not None:
