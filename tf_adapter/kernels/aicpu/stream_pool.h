@@ -8,9 +8,11 @@
  * See LICENSE in the root of the software repository for the full text of the License.
  */
 
+#include <vector>
 #include <thread>
 #include <mutex>
 #include <functional>
+#include <memory>
 #include <deque>
 
 #include "securec.h"
@@ -75,7 +77,7 @@ class StreamEvent {
     return Status::OK();
   }
 
-  StreamEvent(Stream *stream, aclrtEvent event) : stream_(stream), event_(event){};
+  StreamEvent(Stream *stream, aclrtEvent event) : stream_(stream), event_(event) {};
 
   Stream *stream_ = nullptr;
   aclrtEvent event_ = nullptr;
