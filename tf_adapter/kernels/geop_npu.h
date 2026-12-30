@@ -11,6 +11,7 @@
 #ifndef TENSORFLOW_KERNELS_GEOP_NPU_H_
 #define TENSORFLOW_KERNELS_GEOP_NPU_H_
 
+#include <vector>
 #include <unordered_map>
 #include <atomic>
 #include <functional>
